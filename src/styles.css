@@ -3938,3 +3938,25 @@ body.pulse-flying #flavours *, body.pulse-flying #flavours *::before, body.pulse
   .why-v3 .why3-story h2{max-width:88vw;margin-left:0;margin-right:0;
     font-size:clamp(1.9rem,8.6vw,3rem)}
 }
+
+/* Ingredient ghosts opposite story text: existing layers, edge
+   cropped, dark and quiet so the words win. No bottles here, the
+   dive keeps that reveal. Parallax scrubbed in about.tsx. */
+.why3-ghost{position:absolute;top:50%;z-index:0;width:min(54vw,780px);
+  max-width:none;pointer-events:none;opacity:0;user-select:none;
+  transform:translate3d(0,-50%,0) rotate(var(--ghost-rot,0deg));
+  will-change:transform,opacity}
+.why3-ghost-right{right:-15vw;--ghost-rot:6deg;
+  -webkit-mask-image:radial-gradient(78% 78% at 62% 50%,#000 32%,transparent 76%);
+  mask-image:radial-gradient(78% 78% at 62% 50%,#000 32%,transparent 76%)}
+.why3-ghost-left{left:-15vw;--ghost-rot:-6deg;
+  -webkit-mask-image:radial-gradient(78% 78% at 38% 50%,#000 32%,transparent 76%);
+  mask-image:radial-gradient(78% 78% at 38% 50%,#000 32%,transparent 76%)}
+@media (max-width:760px){
+  .why3-ghost{width:92vw}
+  .why3-ghost-right{right:-46vw}
+  .why3-ghost-left{left:-46vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .why3-ghost{will-change:auto}
+}
