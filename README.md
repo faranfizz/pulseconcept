@@ -1,7 +1,8 @@
 # PULSE
 
 PULSE is a concept site for a protein and energy drink. Four flavours, one
-continuous scroll, and a cart that slides in from the side. It is a design
+continuous scroll, and a bottle that falls into your cart when you add
+it. The cart itself slides in from the side. It is a design
 piece, not a real shop, so checkout stays switched off and the cart lives in
 your browser.
 

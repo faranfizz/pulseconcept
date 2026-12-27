@@ -3967,3 +3967,9 @@ body.pulse-flying #flavours *, body.pulse-flying #flavours *::before, body.pulse
 .why3-beat-line strong small{font-family:inherit;font-weight:800;font-size:.36em;letter-spacing:-.01em;margin-left:.06em}
 #flavours .pulse-cinema-info-macros strong small{font-family:inherit;font-weight:800}
 .why3-beat-line strong{font-weight:800}
+
+/* Hero pulse line starts below the fixed header, never between the
+   centred nav links. */
+.why3-hero .why3-ecg{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0 88px,#000 150px);
+  mask-image:linear-gradient(180deg,transparent 0 88px,#000 150px)}
