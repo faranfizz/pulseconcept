@@ -153,7 +153,7 @@ function Spine({
   );
 }
 
-// Existing ingredient layer, reused faint on the empty side of a
+// Existing landing splash layer, reused faint on the empty side of a
 // story beat. No new assets, lazy, decorative only.
 function Ghost({ src, side }: { src: string; side: "left" | "right" }) {
   return (
@@ -308,7 +308,7 @@ function WhyPulse() {
         explore.style.opacity = String(clamp01(pinTop / (vh * 0.55)));
       }
 
-      // Ingredient ghosts drift slowly opposite the text. Transform
+      // Splash ghosts drift slowly opposite the text. Transform
       // and opacity only, smaller travel and fainter in lite mode.
       ghosts.forEach((ghost) => {
         const host = ghost.parentElement;
@@ -318,7 +318,7 @@ function WhyPulse() {
         const amp = reducedMotion ? 0 : lite ? 26 : 52;
         const y = (0.5 - p) * amp;
         const edge = smooth(p / 0.18) * smooth((1 - p) / 0.18);
-        const max = window.innerWidth <= 760 ? 0.14 : lite ? 0.26 : 0.34;
+        const max = window.innerWidth <= 760 ? 0.1 : lite ? 0.18 : 0.24;
         ghost.style.opacity = String(max * edge);
         ghost.style.transform =
           `translate3d(0, calc(-50% + ${y.toFixed(1)}px), 0) ` +
@@ -574,7 +574,7 @@ function WhyPulse() {
 
       <section className="why3-story why3-beat-left why3-aura-matcha">
         <Spine beatAt={870} />
-        <Ghost src="/assets/optimized-v3/matcha-ingredients.webp" side="right" />
+        <Ghost src="/assets/optimized-v3/matcha-splash.webp" side="right" />
         <h2 className="why3-words" aria-label="because we think protein shakes don't need to be boring">
           <Words text="because we think protein shakes don't need to be boring" />
         </h2>
@@ -582,7 +582,7 @@ function WhyPulse() {
 
       <section className="why3-story why3-beat-right why3-aura-mocha">
         <Spine beatAt={900} />
-        <Ghost src="/assets/optimized-v3/mocha-ingredients.webp" side="left" />
+        <Ghost src="/assets/optimized-v3/mocha-splash.webp" side="left" />
         <h2
           className="why3-words"
           aria-label="We created PULSE, inspired by our own frustration with boring, chalky protein shakes."
@@ -593,7 +593,7 @@ function WhyPulse() {
 
       <section className="why3-story why3-beat-left why3-aura-raspberry">
         <Spine />
-        <Ghost src="/assets/optimized-v3/raspberry-ingredients.webp" side="right" />
+        <Ghost src="/assets/optimized-v3/raspberry-splash.webp" side="right" />
         <h2
           className="why3-words"
           aria-label="It comes with four exotic flavours to satisfy not only your muscles, but your taste buds and mood."
