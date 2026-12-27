@@ -3960,3 +3960,10 @@ body.pulse-flying #flavours *, body.pulse-flying #flavours *::before, body.pulse
 @media (prefers-reduced-motion:reduce){
   .why3-ghost{will-change:auto}
 }
+
+/* Vanilla headline: remove cream halo, match other flavours clean shadow.
+   Units: same family and weight as numbers, smaller baseline unit. */
+.why3-flavour-vanilla .why3-head{color:#633a0d;text-shadow:0 1px 2px rgb(90 55 10/.28)}
+.why3-beat-line strong small{font-family:inherit;font-weight:800;font-size:.36em;letter-spacing:-.01em;margin-left:.06em}
+#flavours .pulse-cinema-info-macros strong small{font-family:inherit;font-weight:800}
+.why3-beat-line strong{font-weight:800}

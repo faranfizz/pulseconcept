@@ -681,10 +681,10 @@ function WhyPulse() {
           <Words text="Every bottle packed with" />
         </h2>
         <p className="why3-beat-line why-reveal">
-          <strong>25g</strong> PROTEIN
+          <strong>25<small>g</small></strong> PROTEIN
         </p>
         <p className="why3-beat-line why-reveal">
-          <strong>100mg</strong> CAFFEINE
+          <strong>100<small>mg</small></strong> CAFFEINE
         </p>
         <p className="why3-beat-line why3-beat-last why-reveal">
           and essential nutrients for recovery
