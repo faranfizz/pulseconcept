@@ -1,0 +1,3788 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-oled: var(--oled);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+  --color-flavor: var(--flavor-accent);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --oled: oklch(0.08 0 0);
+  --ink: oklch(0.97 0.003 286);
+  --ink-muted: oklch(0.58 0.01 286);
+  --hairline: oklch(1 0 0 / 12%);
+  --glass: oklch(1 0 0 / 6%);
+  --glass-border: oklch(1 0 0 / 18%);
+  --orange-accent: oklch(0.66 0.22 12);
+  --orange-glow: oklch(0.36 0.18 8);
+  --ruby-accent: oklch(0.72 0.10 55);
+  --ruby-glow: oklch(0.37 0.075 48);
+  --matcha-accent: oklch(0.85 0.19 130);
+  --matcha-glow: oklch(0.43 0.16 145);
+  --vanilla-accent: oklch(0.9 0.13 85);
+  --vanilla-glow: oklch(0.48 0.12 70);
+  --bottle-shadow: drop-shadow(0 30px 40px oklch(0 0 0 / 65%));
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+[data-flavor="blood-orange"] { --flavor-accent: var(--orange-accent); --flavor-glow: var(--orange-glow); }
+[data-flavor="pomegranate"] { --flavor-accent: var(--ruby-accent); --flavor-glow: var(--ruby-glow); }
+[data-flavor="matcha"] { --flavor-accent: var(--matcha-accent); --flavor-glow: var(--matcha-glow); }
+[data-flavor="vanilla"] { --flavor-accent: var(--vanilla-accent); --flavor-glow: var(--vanilla-glow); }
+.oled-scene {
+  background: radial-gradient(ellipse 75% 65% at 50% 46%, color-mix(in oklch, var(--flavor-glow) 85%, transparent) 0%, color-mix(in oklch, var(--flavor-glow) 30%, transparent) 48%, transparent 80%), radial-gradient(ellipse 60% 28% at 50% 76%, color-mix(in oklch, var(--flavor-accent) 24%, transparent), transparent 80%);
+}
+.oled-horizon { border-top: 1px solid color-mix(in oklch, var(--flavor-accent) 40%, transparent); background: linear-gradient(to bottom, color-mix(in oklch, var(--flavor-glow) 24%, transparent), transparent); transform: perspective(600px) rotateX(68deg); }
+.flavor-title { font-family: var(--font-display); font-weight: 800; font-size: 104px; line-height: .9; color: var(--flavor-accent); text-shadow: 0 0 65px color-mix(in oklch, var(--flavor-accent) 35%, transparent); }
+.ingredient-cutout { filter: drop-shadow(0 12px 22px color-mix(in oklch, var(--flavor-glow) 40%, transparent)); }
+.bottle-image { filter: var(--bottle-shadow); }
+.flavor-dot { background: var(--flavor-accent); box-shadow: 0 0 18px color-mix(in oklch, var(--flavor-accent) 70%, transparent); }
+.pulse-page { min-height: 100dvh; background: var(--oled); color: var(--ink); padding: 132px 48px 48px; }
+.page-heading { font-family: var(--font-display); font-size: 80px; font-weight: 700; line-height: .95; }
+.pulse-control { background: var(--glass); color: var(--ink); border: 1px solid var(--glass-border); }
+.pulse-control:hover { background: var(--hairline); color: var(--ink); }
+@media (min-width: 1440px) { .flavor-title { font-size: 144px; } }
+@media (max-width: 767px) { .flavor-title { font-size: 64px; } .pulse-page { padding: 112px 24px 32px; } .page-heading { font-size: 56px; } }
+@media (max-width: 400px) { .flavor-title { font-size: 52px; } }
+@media (max-height: 650px) { .flavor-title { font-size: 60px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+.flavor-outline { font-family: var(--font-display); font-weight: 900; font-size: 32vw; line-height: 1; color: transparent; -webkit-text-stroke: 1px color-mix(in oklch, var(--flavor-accent) 30%, transparent); }
+html { scroll-behavior: smooth; }
+
+
+/* PULSE product-stage direction */
+html, body, #root { min-height: 100%; }
+body { margin: 0; }
+body:has(.pulse-stage) { overflow: hidden; }
+.pulse-stage { background: #a93b1e; isolation: isolate; }
+.pulse-flavour-bg { z-index: 0; }
+.pulse-stage[data-flavor="blood-orange"] { --stage-ink: #fff4e8; }
+.pulse-flavour-bg[data-flavor="blood-orange"] {
+  background:
+    radial-gradient(ellipse 45% 75% at 50% 58%, oklch(0.77 0.19 43 / 92%) 0%, transparent 74%),
+    radial-gradient(ellipse 70% 70% at 12% 90%, oklch(0.43 0.19 29) 0%, transparent 70%),
+    linear-gradient(125deg, oklch(0.48 0.19 33), oklch(0.68 0.2 42) 48%, oklch(0.36 0.15 28));
+}
+.pulse-flavour-bg[data-flavor="pomegranate"] {
+  background:
+    radial-gradient(ellipse 46% 72% at 50% 58%, oklch(0.66 0.22 8 / 94%) 0%, transparent 74%),
+    radial-gradient(ellipse 70% 70% at 8% 92%, oklch(0.34 0.19 5) 0%, transparent 70%),
+    linear-gradient(125deg, oklch(0.34 0.19 5), oklch(0.55 0.23 5) 50%, oklch(0.27 0.14 355));
+}
+.pulse-flavour-bg[data-flavor="matcha"] {
+  background:
+    radial-gradient(ellipse 46% 72% at 50% 58%, oklch(0.72 0.15 119 / 94%) 0%, transparent 74%),
+    radial-gradient(ellipse 70% 70% at 8% 92%, oklch(0.36 0.12 135) 0%, transparent 70%),
+    linear-gradient(125deg, oklch(0.32 0.12 143), oklch(0.55 0.16 128) 52%, oklch(0.25 0.1 150));
+}
+.pulse-flavour-bg[data-flavor="vanilla"] {
+  background:
+    radial-gradient(ellipse 46% 72% at 50% 58%, oklch(0.86 0.12 83 / 94%) 0%, transparent 74%),
+    radial-gradient(ellipse 70% 70% at 8% 92%, oklch(0.52 0.12 69) 0%, transparent 70%),
+    linear-gradient(125deg, oklch(0.48 0.12 68), oklch(0.75 0.14 82) 52%, oklch(0.39 0.1 55));
+}
+.pulse-vignette { z-index: 1; background: linear-gradient(180deg, rgb(22 10 5 / 18%), transparent 35%, rgb(20 8 4 / 25%)); }
+.pulse-flavour-title { max-width: 1050px; color: #fffaf2; font-family: "Inter", sans-serif; font-size: clamp(2rem, 5vw, 4.8rem); font-weight: 850; letter-spacing: -.065em; line-height: .98; text-wrap: balance; text-shadow: 0 4px 34px rgb(30 10 0 / 18%); }
+.pulse-flavour-description { max-width: 540px; color: rgb(255 255 255 / 94%); font-size: clamp(.9rem, 1.4vw, 1.08rem); font-weight: 650; line-height: 1.45; text-shadow: 0 2px 14px rgb(30 10 0 / 22%); }
+.pulse-add-button { color: #24130c !important; background: #fff8ef !important; box-shadow: 0 12px 40px rgb(30 10 0 / 22%); transition: transform .2s ease, box-shadow .2s ease; }
+.pulse-add-button:hover { background: white !important; transform: translateY(-2px); box-shadow: 0 16px 46px rgb(30 10 0 / 28%); }
+.pulse-header { position: fixed; z-index: 60; inset: 0 0 auto; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 4vw, 56px); color: white; pointer-events: none; }
+.pulse-wordmark { pointer-events: auto; color: inherit; font-size: 27px; font-weight: 900; font-style: italic; letter-spacing: -.09em; line-height: 1; text-decoration: none; }
+.pulse-wordmark span { display: inline-block; margin-left: 3px; color: #ffb36b; font-size: 17px; transform: translateY(-7px); }
+.pulse-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); pointer-events: auto; }
+.pulse-nav-link { color: inherit; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; text-shadow: 0 1px 12px rgb(0 0 0 / 25%); }
+.pulse-nav-link:hover { opacity: .72; }
+.pulse-bag { position: relative; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgb(255 255 255 / 45%); border-radius: 50%; color: inherit; background: rgb(255 255 255 / 12%); backdrop-filter: blur(12px); }
+.pulse-bag span { position: absolute; top: -4px; right: -5px; display: grid; min-width: 18px; height: 18px; place-items: center; border-radius: 50%; padding: 0 4px; color: #27130c; background: #fff8ef; font-size: 10px; font-weight: 800; }
+@media (max-width: 640px) {
+  .pulse-header { height: 64px; }
+  .pulse-flavour-title { max-width: 90vw; }
+  .pulse-stage aside { top: 24% !important; right: 12px !important; }
+}
+
+
+.pulse-about { background: #030305; color: white; isolation: isolate; }
+.pulse-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.particle { position: absolute; display: block; width: 7px; height: 7px; border-radius: 50%; opacity: .72; filter: blur(1px); animation: pulse-float 12s ease-in-out infinite; }
+.particle-1 { left: 8%; top: 18%; background: #ff713d; box-shadow: 0 0 34px 12px #ff713d55; }
+.particle-2 { left: 23%; top: 78%; width: 4px; height: 4px; background: #dc4c9a; box-shadow: 0 0 28px 12px #dc4c9a55; animation-delay: -3s; }
+.particle-3 { left: 49%; top: 12%; background: #b6d66c; box-shadow: 0 0 30px 12px #b6d66c55; animation-delay: -6s; }
+.particle-4 { left: 72%; top: 25%; width: 5px; height: 5px; background: #ffad58; box-shadow: 0 0 30px 12px #ffad5855; animation-delay: -2s; }
+.particle-5 { left: 88%; top: 68%; background: #a6d96a; box-shadow: 0 0 32px 12px #a6d96a55; animation-delay: -8s; }
+.particle-6 { left: 61%; top: 82%; width: 4px; height: 4px; background: #d95c83; box-shadow: 0 0 30px 12px #d95c8355; animation-delay: -5s; }
+.particle-7 { left: 35%; top: 42%; background: #ff8a4c; box-shadow: 0 0 24px 10px #ff8a4c44; animation-delay: -9s; }
+.particle-8 { left: 95%; top: 14%; width: 4px; height: 4px; background: #d4bd77; box-shadow: 0 0 25px 10px #d4bd7755; animation-delay: -4s; }
+.particle-9 { left: 13%; top: 58%; background: #a6d96a; box-shadow: 0 0 26px 10px #a6d96a44; animation-delay: -7s; }
+.particle-10 { left: 80%; top: 45%; width: 4px; height: 4px; background: #ff713d; box-shadow: 0 0 25px 10px #ff713d55; animation-delay: -1s; }
+.particle-11 { left: 42%; top: 91%; background: #dc4c9a; box-shadow: 0 0 28px 12px #dc4c9a44; animation-delay: -10s; }
+.particle-12 { left: 56%; top: 57%; width: 3px; height: 3px; background: #e8d38a; box-shadow: 0 0 24px 10px #e8d38a44; animation-delay: -6s; }
+@keyframes pulse-float { 0%,100% { transform: translate3d(0,0,0) scale(.8); } 50% { transform: translate3d(18px,-34px,0) scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .particle { animation: none; } }
+
+
+/* PULSE cinematic flavour world */
+.pulse-cinema { background: #190b08; color: #fff; }
+.pulse-cinema-backdrop, .pulse-cinema-glow, .pulse-cinema-grain, .pulse-cinema-liquid { position:absolute; inset:-4%; pointer-events:none; }
+.pulse-cinema-backdrop { z-index:0; transition: filter .7s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+.pulse-cinema-glow { z-index:1; opacity:.82; mix-blend-mode:screen; filter:blur(24px); animation:pulseGlowBreathe 7s ease-in-out infinite; }
+.pulse-cinema-grain { z-index:2; opacity:.12; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E"); mix-blend-mode:soft-light; }
+.pulse-cinema-liquid { z-index:3; opacity:0; transform:translate3d(-110%,0,0) skewX(-12deg); filter:blur(9px); mix-blend-mode:screen; }
+.pulse-cinema.is-changing .pulse-cinema-liquid { animation:pulseLiquidSweep .72s cubic-bezier(.7,0,.2,1) both; }
+.pulse-cinema-orbit { position:absolute; z-index:4; left:50%; top:52%; width:min(72vw,900px); aspect-ratio:1; border:1px solid rgba(255,255,255,.13); border-radius:50%; transform:translate(-50%,-50%) rotate(-18deg) scaleY(.36); box-shadow:0 0 80px rgba(255,255,255,.05), inset 0 0 70px rgba(255,255,255,.04); pointer-events:none; }
+.pulse-cinema-orbit-b { width:min(86vw,1100px); transform:translate(-50%,-50%) rotate(24deg) scaleY(.48); border-color:rgba(255,255,255,.08); }
+.pulse-cinema-word { position:absolute; z-index:5; left:50%; top:47%; transform:translate(-50%,-50%); white-space:nowrap; font-family:var(--font-display); font-size:clamp(7rem,20vw,21rem); line-height:.78; font-weight:950; letter-spacing:-.09em; opacity:.19; -webkit-text-stroke:1px currentColor; color:transparent !important; mix-blend-mode:screen; pointer-events:none; transition:color .45s ease; }
+.pulse-cinema-ingredient-back, .pulse-cinema-ingredient-front { position:absolute; z-index:7; inset:0; display:grid; place-items:center; pointer-events:none; }
+.pulse-cinema-ingredient-back img { width:min(83vw,1120px); height:min(76vh,790px); object-fit:contain; opacity:.3; filter:blur(5px) saturate(1.2) drop-shadow(0 0 42px rgba(0,0,0,.25)); animation:pulseIngredientOrbit 14s ease-in-out infinite; }
+.pulse-cinema-ingredient-front img { width:min(78vw,1030px); height:min(72vh,740px); object-fit:contain; opacity:.94; filter:drop-shadow(0 34px 48px rgba(0,0,0,.3)); animation:pulseIngredientFloat 8s ease-in-out infinite; }
+.pulse-cinema-title { position:absolute; z-index:11; left:clamp(24px,6vw,96px); top:24%; width:58%; pointer-events:none; }
+.pulse-cinema-title span { display:block; max-width:100%; font-family:var(--font-display); font-size:clamp(3.6rem,9.3vw,9.5rem); font-weight:950; line-height:.79; letter-spacing:-.085em; text-transform:uppercase; text-wrap:balance; text-shadow:0 5px 50px rgba(0,0,0,.12); animation:pulseTitleReveal .72s cubic-bezier(.16,1,.3,1) both; }
+.pulse-cinema-bottle { position:absolute; z-index:12; inset:0; display:grid; place-items:center; pointer-events:none; transition:transform .5s cubic-bezier(.2,.8,.2,1); }
+.pulse-cinema-bottle img { position:relative; z-index:2; height:clamp(390px,75vh,790px); width:auto; max-width:52vw; object-fit:contain; filter:drop-shadow(0 38px 48px rgba(0,0,0,.48)); animation:pulseBottleEntrance .72s cubic-bezier(.16,1,.3,1) both, pulseBottleBreath 6s ease-in-out .72s infinite; }
+.pulse-bottle-halo { position:absolute; width:min(42vw,540px); aspect-ratio:1; border-radius:50%; filter:blur(50px); opacity:.65; }
+.pulse-cinema-copy { position:absolute; z-index:14; top:43%; right:clamp(28px,7vw,110px); width:min(24vw,340px); transform:translateY(-10%); }
+.pulse-cinema-kicker { margin:0 0 14px; font-size:10px; font-weight:850; letter-spacing:.24em; text-transform:uppercase; }
+.pulse-cinema-description { margin:0; font-size:clamp(1rem,1.55vw,1.35rem); font-weight:650; line-height:1.35; letter-spacing:-.025em; text-shadow:0 2px 24px rgba(0,0,0,.15); }
+.pulse-cinema-claims { display:flex; flex-wrap:wrap; gap:7px; margin-top:22px; }
+.pulse-cinema-claims span { padding:8px 11px; border:1px solid; border-radius:99px; backdrop-filter:blur(14px); font-size:10px; font-weight:750; letter-spacing:.04em; }
+.pulse-cinema-controls { position:absolute; z-index:30; left:50%; bottom:clamp(22px,4vh,44px); transform:translateX(-50%); display:flex; align-items:center; gap:18px; }
+.pulse-cinema-add { display:flex; align-items:center; gap:18px; min-height:48px; padding:0 23px; border:0; border-radius:99px; font-size:12px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; box-shadow:0 14px 40px rgba(0,0,0,.25); transition:transform .2s ease,box-shadow .2s ease; }
+.pulse-cinema-add:hover { transform:translateY(-3px); box-shadow:0 18px 48px rgba(0,0,0,.32); }
+.pulse-cinema-add strong { opacity:.58; font-size:11px; }
+.pulse-cinema-dots { display:flex; align-items:center; gap:10px; padding:13px 15px; border:1px solid; border-radius:99px; backdrop-filter:blur(16px); }
+.pulse-cinema-dots button { width:9px; height:9px; border:0; border-radius:99px; padding:0; transition:width .42s cubic-bezier(.2,.8,.2,1), transform .3s ease; }
+.pulse-cinema-dots button[aria-selected="true"] { width:28px; transform:scaleY(1.1); }
+.pulse-cinema-arrow { position:absolute; z-index:30; top:51%; width:46px; height:46px; border:1px solid; border-radius:50%; font-size:30px; line-height:1; font-weight:300; backdrop-filter:blur(14px); transition:transform .2s ease,background .2s ease; }
+.pulse-cinema-arrow:hover { transform:scale(1.08); }
+.pulse-cinema-prev { left:clamp(16px,3vw,42px); }
+.pulse-cinema-next { right:clamp(16px,3vw,42px); }
+.pulse-cinema-index { position:absolute; z-index:20; right:clamp(24px,4vw,56px); bottom:36px; font-size:10px; font-weight:750; letter-spacing:.18em; }
+.pulse-cinema-index span { opacity:.45; padding:0 5px; }
+.pulse-cinema.is-outgoing .pulse-cinema-bottle img { animation:pulseBottleExit .18s ease-in both; }
+.pulse-cinema.is-outgoing .pulse-cinema-ingredient-front img { animation:pulseIngredientBurst .48s cubic-bezier(.2,.8,.2,1) both; }
+.pulse-cinema.is-outgoing .pulse-cinema-copy { opacity:.2; transform:translate(34px,-10%); transition:all .22s ease; }
+@keyframes pulseLiquidSweep { 0%{opacity:0;transform:translate3d(-110%,0,0) skewX(-12deg)} 24%{opacity:.95} 100%{opacity:0;transform:translate3d(110%,0,0) skewX(-12deg)} }
+@keyframes pulseBottleEntrance { 0%{opacity:0;transform:translate3d(12vw,5vh,0) rotate(9deg) scale(.78);filter:blur(10px) drop-shadow(0 38px 48px rgba(0,0,0,.4))} 72%{opacity:1;transform:translate3d(-.5vw,-1vh,0) rotate(-1.5deg) scale(1.035);filter:blur(0) drop-shadow(0 38px 48px rgba(0,0,0,.48))} 100%{transform:translate3d(0,0,0) rotate(0) scale(1)} }
+@keyframes pulseBottleExit { to{opacity:0;transform:translate3d(-13vw,-2vh,0) rotate(-12deg) scale(.78);filter:blur(12px)} }
+@keyframes pulseBottleBreath { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-9px) rotate(.45deg)} }
+@keyframes pulseIngredientFloat { 0%,100%{transform:translate3d(0,0,0) rotate(-1deg) scale(1)} 50%{transform:translate3d(-8px,-13px,0) rotate(1deg) scale(1.018)} }
+@keyframes pulseIngredientOrbit { 0%,100%{transform:translate3d(0,0,0) rotate(-2deg) scale(1.02)} 50%{transform:translate3d(12px,-9px,0) rotate(2deg) scale(1.07)} }
+@keyframes pulseIngredientBurst { 0%{opacity:1;transform:scale(1) rotate(0)} 100%{opacity:.1;transform:scale(1.22) rotate(8deg);filter:blur(12px)} }
+@keyframes pulseTitleReveal { from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(30px)} to{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)} }
+@keyframes pulseGlowBreathe { 0%,100%{opacity:.55;transform:scale(.96)} 50%{opacity:.95;transform:scale(1.06)} }
+@media(max-width:767px) {
+  .pulse-cinema-word { top:39%; font-size:24vw; }
+  .pulse-cinema-orbit { top:42%; width:110vw; }
+  .pulse-cinema-ingredient-back { align-items:start; padding-top:10vh; }
+  .pulse-cinema-ingredient-back img { width:105vw; height:42vh; }
+  .pulse-cinema-ingredient-front { align-items:start; padding-top:8vh; }
+  .pulse-cinema-ingredient-front img { width:100vw; height:44vh; }
+  .pulse-cinema-title { left:18px; top:14%; width:82%; }
+  .pulse-cinema-title span { font-size:clamp(3.1rem,14vw,5.2rem); }
+  .pulse-cinema-bottle { align-items:start; padding-top:12vh; }
+  .pulse-cinema-bottle img { height:clamp(300px,48vh,440px); max-width:78vw; }
+  .pulse-cinema-copy { top:auto; right:20px; bottom:116px; width:min(55vw,230px); text-align:right; transform:none; }
+  .pulse-cinema-kicker { margin-bottom:7px; font-size:8px; }
+  .pulse-cinema-description { font-size:clamp(.82rem,3.5vw,1rem); }
+  .pulse-cinema-claims { justify-content:flex-end; gap:5px; margin-top:10px; }
+  .pulse-cinema-claims span { padding:6px 8px; font-size:8px; }
+  .pulse-cinema-controls { bottom:22px; gap:9px; }
+  .pulse-cinema-add { min-height:43px; padding:0 15px; gap:10px; font-size:10px; }
+  .pulse-cinema-dots { gap:7px; padding:11px; }
+  .pulse-cinema-dots button { width:7px; height:7px; }
+  .pulse-cinema-dots button[aria-selected="true"] { width:21px; }
+  .pulse-cinema-arrow { top:48%; width:36px; height:36px; font-size:24px; }
+  .pulse-cinema-prev { left:9px; }
+  .pulse-cinema-next { right:9px; }
+  .pulse-cinema-index { display:none; }
+}
+@media(max-height:700px) and (min-width:768px) {
+  .pulse-cinema-title { top:20%; }
+  .pulse-cinema-title span { font-size:clamp(3.2rem,8vw,7rem); }
+  .pulse-cinema-bottle img { height:68vh; }
+  .pulse-cinema-copy { top:40%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pulse-cinema *, .pulse-cinema *::before, .pulse-cinema *::after { animation:none!important; transition:none!important; }
+}
+
+
+/* Cinematic PULSE live flavour scene */
+.pulse-cinema { isolation:isolate; background:#160806; }
+.pulse-cinema-backdrop { z-index:0; }
+.pulse-cinema-vignette { z-index:2; background:linear-gradient(180deg,rgba(8,3,2,.28),transparent 28%,transparent 68%,rgba(8,3,2,.32)),radial-gradient(ellipse at 50% 48%,transparent 35%,rgba(10,3,2,.24) 100%); }
+.pulse-cinema-aura { z-index:1; mix-blend-mode:screen; filter:blur(38px); }
+.pulse-cinema-grain { z-index:3; opacity:.1; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.48'/%3E%3C/svg%3E"); mix-blend-mode:soft-light; }
+.pulse-cinema-rings { position:absolute; z-index:4; inset:0; display:grid; place-items:center; pointer-events:none; }
+.pulse-cinema-rings i { position:absolute; width:min(78vw,980px); aspect-ratio:1; border:1px solid rgba(255,255,255,.13); border-radius:50%; transform:scaleY(.42) rotate(-16deg); box-shadow:0 0 70px rgba(255,255,255,.035),inset 0 0 80px rgba(255,255,255,.035); animation:pulseCinemaOrbit 22s linear infinite; }
+.pulse-cinema-rings i:nth-child(2) { width:min(92vw,1160px); transform:scaleY(.5) rotate(25deg); border-color:rgba(255,255,255,.075); animation-duration:31s; animation-direction:reverse; }
+.pulse-cinema-rings i:nth-child(3) { width:min(58vw,720px); transform:scaleY(.34) rotate(55deg); border-color:rgba(255,255,255,.09); animation-duration:18s; }
+.pulse-cinema-liquid { z-index:5; opacity:.0; filter:blur(12px); mix-blend-mode:screen; }
+.pulse-cinema-ghost { position:absolute; z-index:5; top:45%; left:50%; width:100%; transform:translate(-50%,-50%); text-align:center; white-space:nowrap; font-size:clamp(6rem,18vw,20rem); font-weight:950; line-height:.8; letter-spacing:-.095em; color:transparent; -webkit-text-stroke:1px color-mix(in oklch,var(--flavor-accent) 68%,transparent); opacity:.18; pointer-events:none; }
+.pulse-cinema-heading { left:clamp(24px,6.2vw,104px); top:clamp(118px,20vh,205px); width:min(58vw,850px); }
+.pulse-cinema-heading h1 { margin:0; max-width:100%; font-size:clamp(3.4rem,8.8vw,9rem); font-weight:950; line-height:.82; letter-spacing:-.09em; text-transform:uppercase; text-wrap:balance; text-shadow:0 5px 50px rgba(0,0,0,.13); }
+.pulse-cinema-eyebrow { margin:0 0 16px; font-size:10px; font-weight:850; letter-spacing:.25em; text-transform:uppercase; }
+.pulse-cinema-ingredient-plane { z-index:7; display:grid; place-items:center; }
+.pulse-cinema-ingredient-image { position:relative; left:auto; top:auto; width:min(72vw,920px); height:min(78vh,800px); }
+.pulse-cinema-ingredient-image img { opacity:.92; filter:drop-shadow(0 25px 50px rgba(0,0,0,.2)) saturate(1.08); }
+.pulse-cinema-product { z-index:10; display:grid; place-items:center; }
+.pulse-cinema-bottle { position:relative; left:auto; top:auto; width:auto; height:min(82vh,860px); aspect-ratio:3/4; transform-origin:center; }
+.pulse-cinema-bottle img { position:relative; z-index:2; filter:drop-shadow(0 38px 52px rgba(0,0,0,.48)); }
+.pulse-cinema-bottle-light { position:absolute; left:50%; top:52%; width:min(40vw,540px); aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); filter:blur(54px); opacity:.34; mix-blend-mode:screen; }
+.pulse-cinema-copy { right:clamp(28px,7.2vw,112px); top:48%; width:min(22vw,330px); transform:translateY(-25%); color:#fff9f0; text-shadow:0 2px 24px rgba(0,0,0,.16); }
+.pulse-cinema-description { margin:0; font-size:clamp(1.05rem,1.6vw,1.45rem); line-height:1.28; font-weight:700; letter-spacing:-.035em; }
+.pulse-cinema-notes { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+.pulse-cinema-notes span { padding:7px 11px; border:1px solid rgba(255,255,255,.28); border-radius:99px; background:rgba(255,255,255,.09); backdrop-filter:blur(12px); font-size:10px; font-weight:700; }
+.pulse-cinema-facts { display:flex; gap:24px; margin-top:28px; padding-top:17px; border-top:1px solid rgba(255,255,255,.25); }
+.pulse-cinema-facts div { display:flex; flex-direction:column; gap:4px; }
+.pulse-cinema-facts strong { font-size:clamp(1.8rem,3vw,2.8rem); font-weight:900; line-height:1; letter-spacing:-.07em; }
+.pulse-cinema-facts small { margin-left:3px; font-size:.42em; letter-spacing:0; }
+.pulse-cinema-facts span { font-size:9px; font-weight:800; letter-spacing:.17em; opacity:.72; }
+.pulse-cinema-bottom { padding-bottom:clamp(22px,4vh,42px); }
+.pulse-cinema-dots button { width:9px; height:9px; border:0; border-radius:50px; transition:width .42s cubic-bezier(.16,1,.3,1),transform .3s ease; }
+.pulse-cinema-dots button[aria-current="true"] { width:30px; box-shadow:0 0 22px currentColor; }
+.pulse-cinema-add { color:#25150f!important; background:#fff7eb!important; box-shadow:0 14px 42px rgba(0,0,0,.25); transition:transform .2s ease,box-shadow .2s ease; }
+.pulse-cinema-add:hover { background:white!important; transform:translateY(-2px); box-shadow:0 18px 50px rgba(0,0,0,.34); }
+@keyframes pulseCinemaOrbit { from{rotate:0deg} to{rotate:360deg} }
+@media(max-width:767px) {
+  .pulse-cinema-heading { left:20px; top:clamp(86px,13vh,126px); width:88vw; }
+  .pulse-cinema-heading h1 { font-size:clamp(3.05rem,13.2vw,5.4rem); max-width:88vw; }
+  .pulse-cinema-eyebrow { margin-bottom:10px; font-size:8px; }
+  .pulse-cinema-ghost { top:43%; font-size:25vw; }
+  .pulse-cinema-rings i { width:115vw; }
+  .pulse-cinema-ingredient-image { width:112vw; height:52vh; }
+  .pulse-cinema-bottle { height:55vh; max-height:510px; }
+  .pulse-cinema-copy { top:auto; right:20px; bottom:116px; width:min(47vw,205px); transform:none; text-align:right; }
+  .pulse-cinema-description { font-size:clamp(.9rem,3.7vw,1.08rem); }
+  .pulse-cinema-notes { justify-content:flex-end; gap:5px; margin-top:9px; }
+  .pulse-cinema-notes span { padding:5px 8px; font-size:8px; }
+  .pulse-cinema-facts { justify-content:flex-end; gap:14px; margin-top:12px; padding-top:9px; }
+  .pulse-cinema-facts strong { font-size:1.55rem; }
+  .pulse-cinema-facts span { font-size:7px; }
+  .pulse-cinema-bottom { padding-bottom:20px; }
+  .pulse-cinema-bottom > div:first-child { gap:12px; }
+  .pulse-cinema-add { height:44px!important; margin-top:10px!important; padding:0 20px!important; font-size:12px!important; }
+}
+@media(max-height:700px) and (min-width:768px) {
+  .pulse-cinema-heading { top:15vh; }
+  .pulse-cinema-heading h1 { font-size:clamp(3.2rem,7.5vw,7rem); }
+  .pulse-cinema-bottle { height:75vh; }
+  .pulse-cinema-copy { top:45%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pulse-cinema-rings i { animation:none!important; }
+}
+
+/* Focused flavour-stage refinements */
+.pulse-cinema-heading { left:clamp(22px,5.2vw,78px); top:clamp(112px,16vh,168px); width:min(34vw,520px); }
+.pulse-cinema-heading h1 { max-width:100%; font-size:clamp(3.1rem,5.7vw,6.4rem); line-height:.88; letter-spacing:-.075em; text-wrap:pretty; }
+.pulse-cinema-heading .pulse-cinema-eyebrow,.pulse-cinema-copy .pulse-cinema-eyebrow { display:none; }
+.pulse-cinema-ingredient-image { width:min(66vw,820px); height:min(74vh,740px); }
+.pulse-cinema-bottle { height:min(76vh,790px); }
+.pulse-cinema-copy { right:clamp(24px,6.2vw,96px); top:47%; width:min(20vw,300px); transform:translateY(-20%); }
+.pulse-cinema-notes { display:none; }
+.pulse-cinema-facts strong { display:flex; align-items:baseline; gap:2px; }
+.pulse-cinema-facts strong > span { font-size:1em; line-height:1; }
+.pulse-cinema-facts strong .pulse-unit,.pulse-cinema-facts strong small { font-size:.42em; line-height:1; font-weight:800; opacity:.82; margin:0; letter-spacing:0; }
+.pulse-wordmark-logo { display:block; width:116px; height:28px; }
+@media(max-width:767px) { .pulse-cinema-heading { left:18px; top:clamp(84px,12vh,118px); width:54vw; } .pulse-cinema-heading h1 { font-size:clamp(2.7rem,9vw,4.1rem); line-height:.9; } .pulse-cinema-ingredient-image { width:108vw; height:48vh; } .pulse-cinema-bottle { height:54vh; max-height:490px; } .pulse-cinema-copy { right:18px; top:auto; bottom:128px; width:38vw; transform:none; text-align:right; } .pulse-cinema-description { font-size:clamp(.84rem,3.4vw,1rem); } .pulse-cinema-facts { justify-content:flex-end; gap:12px; margin-top:12px; padding-top:9px; } .pulse-cinema-facts strong { font-size:1.55rem; } }
+@media(max-height:700px) and (min-width:768px) { .pulse-cinema-heading { top:12vh; width:33vw; } .pulse-cinema-heading h1 { font-size:clamp(2.8rem,5vw,5.2rem); } .pulse-cinema-bottle { height:70vh; } .pulse-cinema-copy { top:44%; } }
+/* PULSE refinement pass, header, product typography and editorial About */
+.pulse-wordmark { display:flex; flex:0 0 auto; align-items:center; width:148px; min-width:148px; height:34px; overflow:visible; }
+.pulse-wordmark-logo { display:block; width:148px; height:30px; flex:none; overflow:visible; }
+.pulse-header { gap:clamp(18px,4vw,64px); }
+.pulse-nav { flex:0 0 auto; gap:clamp(16px,2.5vw,34px); }
+.pulse-cinema-heading h1 {
+  font-family:"Bowlby One SC", Impact, sans-serif;
+  font-size:clamp(3.2rem,7.7vw,7.8rem);
+  font-weight:400; line-height:.94; letter-spacing:-.035em; text-wrap:balance;
+}
+.pulse-cinema-facts { gap:clamp(18px,2.2vw,30px); }
+.pulse-cinema-facts strong {
+  display:flex; align-items:baseline; gap:.08em;
+  font-size:clamp(2.25rem,4vw,3.35rem); font-weight:850;
+  line-height:.94; letter-spacing:-.055em; white-space:nowrap;
+}
+.pulse-cinema-facts strong small {
+  display:inline-block; margin:0; font-size:.31em; font-weight:650;
+  line-height:1; letter-spacing:0; transform:translateY(-.08em);
+}
+.pulse-cinema-add { min-height:40px; height:40px; padding:0 17px; gap:10px; font-size:10px; letter-spacing:.07em; }
+.pulse-cinema-add strong { font-size:10px; }
+
+/* Quiet editorial About page, no particle layer or synthetic effects. */
+.pulse-about {
+  min-height:100dvh; display:flex; align-items:center;
+  padding:clamp(112px,15vh,160px) clamp(24px,8vw,120px) 48px;
+  background:#eee9df; color:#24221d;
+}
+.pulse-about-story { width:100%; max-width:1320px; margin:0 auto; }
+.pulse-about-index {
+  padding-bottom:18px; border-bottom:1px solid rgba(36,34,29,.24);
+  color:#716b60; font-size:10px; font-weight:750; letter-spacing:.2em;
+}
+.pulse-about-layout {
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.7fr);
+  align-items:center; gap:clamp(40px,8vw,130px); padding:clamp(52px,9vh,100px) 0;
+}
+.pulse-about-layout h1 {
+  max-width:780px; margin:0; color:#25231e;
+  font-family:"Bowlby One SC", Impact, sans-serif;
+  font-size:clamp(3.2rem,7.2vw,7.8rem); font-weight:400;
+  line-height:.94; letter-spacing:-.035em;
+}
+.pulse-about-copy { max-width:430px; }
+.pulse-about-copy p { margin:0 0 18px; color:#5f5a50; font-size:clamp(15px,1.3vw,18px); line-height:1.7; }
+.pulse-about-copy p:first-child { margin-bottom:22px; color:#28251f; font-size:clamp(20px,2vw,27px); font-weight:650; line-height:1.3; }
+.pulse-about-link {
+  display:inline-flex; align-items:center; gap:18px; margin-top:18px; padding-bottom:7px;
+  border-bottom:1px solid #8e4b30; color:#8e4b30; font-size:11px; font-weight:800;
+  letter-spacing:.1em; text-decoration:none; text-transform:uppercase;
+}
+.pulse-about-link span { font-size:17px; }
+.pulse-about-flavours {
+  display:flex; flex-wrap:wrap; gap:10px clamp(20px,3vw,46px); padding-top:18px;
+  border-top:1px solid rgba(36,34,29,.24); color:#716b60; font-size:11px; letter-spacing:.025em;
+}
+@media(max-width:760px) {
+  .pulse-header { padding-inline:18px; gap:12px; }
+  .pulse-wordmark,.pulse-wordmark-logo { width:116px; min-width:116px; }
+  .pulse-nav { gap:14px; }
+  .pulse-nav-link { font-size:10px; letter-spacing:.05em; }
+  .pulse-bag { width:36px; height:36px; }
+  .pulse-about { align-items:flex-start; padding:104px 24px 34px; }
+  .pulse-about-layout { grid-template-columns:1fr; gap:30px; padding:48px 0; }
+  .pulse-about-layout h1 { font-size:clamp(3rem,13vw,5rem); }
+  .pulse-about-flavours { gap:12px 20px; font-size:10px; }
+}
+@media(max-width:380px) {
+  .pulse-wordmark,.pulse-wordmark-logo { width:100px; min-width:100px; }
+  .pulse-nav { gap:10px; }
+  .pulse-nav-link { font-size:9px; }
+}
+
+/* PULSE refinement pass, header, product typography and editorial About */
+.pulse-wordmark { display:flex; flex:0 0 auto; align-items:center; width:148px; min-width:148px; height:34px; overflow:visible; }
+.pulse-wordmark-logo { display:block; width:148px; height:30px; flex:none; overflow:visible; }
+.pulse-header { gap:clamp(18px,4vw,64px); }
+.pulse-nav { flex:0 0 auto; gap:clamp(16px,2.5vw,34px); }
+.pulse-cinema-heading h1 {
+  font-family:"Bowlby One SC", Impact, sans-serif;
+  font-size:clamp(3.2rem,7.7vw,7.8rem);
+  font-weight:400; line-height:.94; letter-spacing:-.035em; text-wrap:balance;
+}
+.pulse-cinema-facts { gap:clamp(18px,2.2vw,30px); }
+.pulse-cinema-facts strong {
+  display:flex; align-items:baseline; gap:.08em;
+  font-size:clamp(2.25rem,4vw,3.35rem); font-weight:850;
+  line-height:.94; letter-spacing:-.055em; white-space:nowrap;
+}
+.pulse-cinema-facts strong small {
+  display:inline-block; margin:0; font-size:.31em; font-weight:650;
+  line-height:1; letter-spacing:0; transform:translateY(-.08em);
+}
+.pulse-cinema-add { min-height:40px; height:40px; padding:0 17px; gap:10px; font-size:10px; letter-spacing:.07em; }
+.pulse-cinema-add strong { font-size:10px; }
+
+/* Quiet editorial About page, no particle layer or synthetic effects. */
+.pulse-about {
+  min-height:100dvh; display:flex; align-items:center;
+  padding:clamp(112px,15vh,160px) clamp(24px,8vw,120px) 48px;
+  background:#eee9df; color:#24221d;
+}
+.pulse-about-story { width:100%; max-width:1320px; margin:0 auto; }
+.pulse-about-index {
+  padding-bottom:18px; border-bottom:1px solid rgba(36,34,29,.24);
+  color:#716b60; font-size:10px; font-weight:750; letter-spacing:.2em;
+}
+.pulse-about-layout {
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.7fr);
+  align-items:center; gap:clamp(40px,8vw,130px); padding:clamp(52px,9vh,100px) 0;
+}
+.pulse-about-layout h1 {
+  max-width:780px; margin:0; color:#25231e;
+  font-family:"Bowlby One SC", Impact, sans-serif;
+  font-size:clamp(3.2rem,7.2vw,7.8rem); font-weight:400;
+  line-height:.94; letter-spacing:-.035em;
+}
+.pulse-about-copy { max-width:430px; }
+.pulse-about-copy p { margin:0 0 18px; color:#5f5a50; font-size:clamp(15px,1.3vw,18px); line-height:1.7; }
+.pulse-about-copy p:first-child { margin-bottom:22px; color:#28251f; font-size:clamp(20px,2vw,27px); font-weight:650; line-height:1.3; }
+.pulse-about-link {
+  display:inline-flex; align-items:center; gap:18px; margin-top:18px; padding-bottom:7px;
+  border-bottom:1px solid #8e4b30; color:#8e4b30; font-size:11px; font-weight:800;
+  letter-spacing:.1em; text-decoration:none; text-transform:uppercase;
+}
+.pulse-about-link span { font-size:17px; }
+.pulse-about-flavours {
+  display:flex; flex-wrap:wrap; gap:10px clamp(20px,3vw,46px); padding-top:18px;
+  border-top:1px solid rgba(36,34,29,.24); color:#716b60; font-size:11px; letter-spacing:.025em;
+}
+@media(max-width:760px) {
+  .pulse-header { padding-inline:18px; gap:12px; }
+  .pulse-wordmark,.pulse-wordmark-logo { width:116px; min-width:116px; }
+  .pulse-nav { gap:14px; }
+  .pulse-nav-link { font-size:10px; letter-spacing:.05em; }
+  .pulse-bag { width:36px; height:36px; }
+  .pulse-about { align-items:flex-start; padding:104px 24px 34px; }
+  .pulse-about-layout { grid-template-columns:1fr; gap:30px; padding:48px 0; }
+  .pulse-about-layout h1 { font-size:clamp(3rem,13vw,5rem); }
+  .pulse-about-flavours { gap:12px 20px; font-size:10px; }
+}
+@media(max-width:380px) {
+  .pulse-wordmark,.pulse-wordmark-logo { width:100px; min-width:100px; }
+  .pulse-nav { gap:10px; }
+  .pulse-nav-link { font-size:9px; }
+}
+
+
+/* Prevent expressive flavour titles from being clipped during reveal or at narrow widths. */
+.pulse-cinema-heading { width:min(62vw, 820px); max-height:none; overflow:visible; }
+.pulse-cinema-heading > div { display:block; width:100%; overflow:visible; }
+.pulse-cinema-heading h1 {
+  display:block; width:100%; max-width:100%; margin:0; padding:0 0 .12em;
+  font-family:"Bowlby One SC", Impact, sans-serif; font-size:clamp(2.8rem,6.2vw,6.5rem);
+  font-weight:400; line-height:1.06; letter-spacing:-.025em;
+  white-space:normal; text-wrap:balance; overflow:visible; overflow-wrap:normal; word-break:normal;
+}
+.pulse-cinema-facts strong { display:flex; align-items:baseline; gap:.08em; white-space:nowrap; font-size:clamp(2.4rem,4.2vw,3.5rem); line-height:1; }
+.pulse-cinema-facts strong small { font-size:.3em; line-height:1; margin:0; transform:translateY(-.08em); }
+.pulse-header { gap:clamp(12px,3vw,48px); }
+.pulse-wordmark { flex:0 0 auto; min-width:0; }
+.pulse-nav { flex:0 0 auto; margin-left:auto; }
+.pulse-cinema-add { height:38px!important; min-height:38px!important; padding-inline:15px!important; font-size:10px!important; }
+@media(max-width:767px) {
+  .pulse-cinema-heading { left:20px; top:clamp(82px,12vh,112px); width:calc(100vw - 40px); }
+  .pulse-cinema-heading h1 { font-size:clamp(2.15rem,9.5vw,3.8rem); line-height:1.04; letter-spacing:-.02em; }
+  .pulse-cinema-facts strong { font-size:1.8rem; }
+  .pulse-cinema-facts strong small { font-size:.32em; }
+  .pulse-wordmark,.pulse-wordmark-logo { width:clamp(92px,25vw,116px); min-width:0; }
+  .pulse-header { padding-inline:14px; gap:8px; }
+  .pulse-nav { gap:clamp(8px,3vw,14px); }
+}
+
+
+/* PULSE visual correction, remove decorative noise and give the product room. */
+.pulse-cinema-rings,
+.pulse-cinema-ghost { display:none !important; }
+.pulse-cinema-grain { opacity:.045; }
+.pulse-cinema-aura { opacity:.38 !important; filter:blur(54px); }
+.pulse-cinema-heading {
+  left:clamp(24px,5.2vw,76px);
+  top:clamp(132px,21vh,205px);
+  width:min(36vw,470px);
+  z-index:20;
+}
+.pulse-cinema-heading h1 {
+  font-size:clamp(2.8rem,5.2vw,5.35rem);
+  line-height:.98;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.pulse-cinema-ingredient-image {
+  width:min(66vw,820px);
+  height:min(72vh,720px);
+}
+.pulse-cinema-bottle { height:min(72vh,750px); }
+.pulse-cinema-copy {
+  right:clamp(28px,6.2vw,90px);
+  top:47%;
+  width:min(20vw,290px);
+}
+.pulse-cinema-facts { margin-top:22px; gap:clamp(16px,2vw,26px); }
+.pulse-cinema-add {
+  height:36px !important;
+  min-height:36px !important;
+  padding-inline:14px !important;
+  font-size:9px !important;
+}
+.pulse-cinema-bottom { padding-bottom:clamp(18px,3vh,30px); }
+
+/* The editorial page uses a dark wordmark and navigation on its light ground. */
+body:has(.pulse-about) .pulse-header { color:#26231e; }
+body:has(.pulse-about) .pulse-nav-link { text-shadow:none; }
+body:has(.pulse-about) .pulse-bag {
+  border-color:rgba(38,35,30,.35);
+  background:rgba(38,35,30,.045);
+  color:#26231e;
+  backdrop-filter:none;
+}
+body:has(.pulse-about) .pulse-about { padding-top:clamp(120px,16vh,170px); }
+
+@media(max-width:767px) {
+  .pulse-cinema-heading {
+    left:20px;
+    top:clamp(82px,11vh,104px);
+    width:calc(100vw - 40px);
+  }
+  .pulse-cinema-heading h1 {
+    max-width:82vw;
+    font-size:clamp(2.15rem,8.6vw,3.5rem);
+    line-height:1;
+    letter-spacing:-.02em;
+  }
+  .pulse-cinema-ingredient-image {
+    width:108vw;
+    height:48vh;
+    transform:translateY(-1vh);
+  }
+  .pulse-cinema-bottle {
+    height:52vh;
+    max-height:470px;
+    transform:translateY(2vh);
+  }
+  .pulse-cinema-copy {
+    right:18px;
+    top:auto;
+    bottom:112px;
+    width:min(42vw,190px);
+    transform:none;
+  }
+  .pulse-cinema-description { font-size:clamp(.82rem,3.4vw,.98rem); }
+  .pulse-cinema-facts { gap:12px; margin-top:10px; padding-top:8px; }
+  .pulse-cinema-facts strong { font-size:1.65rem; }
+  .pulse-cinema-bottom { padding-bottom:16px; }
+  .pulse-cinema-add { height:34px !important; min-height:34px !important; margin-top:8px !important; padding-inline:13px !important; font-size:9px !important; }
+  body:has(.pulse-about) .pulse-about { padding-top:104px; }
+}
+
+/* Keep every flavour name inside its own left-side column, clear of the bottle. */
+.pulse-cinema-heading { width:min(31vw,400px); }
+.pulse-cinema-heading h1 {
+  font-size:clamp(2.7rem,4.4vw,4.45rem);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  overflow-wrap:normal;
+  hyphens:none;
+}
+@media(max-width:767px) {
+  .pulse-cinema-heading { width:calc(100vw - 40px); }
+  .pulse-cinema-heading h1 { font-size:clamp(2.1rem,8.2vw,3.35rem); }
+}
+
+
+/* Final PULSE stage pass: compact macros, lower description, rounder display type. */
+.pulse-cinema-heading h1 {
+  font-family:"Lilita One","Bowlby One SC",sans-serif;
+  font-size:clamp(3.15rem,6.4vw,6.6rem);
+  line-height:.94;
+  letter-spacing:-.025em;
+  font-weight:400;
+  text-wrap:balance;
+  text-shadow:0 5px 42px rgba(0,0,0,.12);
+}
+.pulse-cinema-copy { top:52%; transform:translateY(-12%); }
+.pulse-cinema-description { font-size:clamp(1rem,1.45vw,1.28rem); }
+.pulse-cinema-macros {
+  position:absolute;
+  z-index:22;
+  right:clamp(24px,6.2vw,96px);
+  bottom:clamp(94px,13vh,132px);
+  display:flex;
+  align-items:flex-end;
+  gap:clamp(18px,2.2vw,30px);
+  font-variant-numeric:tabular-nums lining-nums;
+  text-shadow:0 2px 18px rgba(0,0,0,.12);
+}
+.pulse-cinema-macros > div { display:flex; flex-direction:column; gap:4px; }
+.pulse-cinema-macros strong {
+  display:flex;
+  align-items:baseline;
+  gap:3px;
+  font-size:clamp(1.45rem,2.1vw,2rem);
+  line-height:1;
+  font-weight:850;
+  letter-spacing:-.045em;
+  white-space:nowrap;
+}
+.pulse-cinema-macros strong > span { display:inline; font-size:1em; line-height:1; }
+.pulse-cinema-macros small {
+  font-size:.48em;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:0;
+  opacity:.9;
+}
+.pulse-cinema-macros > div > span {
+  font-size:8px;
+  font-weight:850;
+  line-height:1;
+  letter-spacing:.16em;
+  opacity:.86;
+}
+.pulse-cinema-heading > div > div {
+  transform-origin:left center;
+}
+.pulse-cinema-ingredient-image img {
+  filter:drop-shadow(0 25px 44px rgba(0,0,0,.18)) saturate(1.1);
+}
+@media(max-width:767px) {
+  .pulse-cinema-heading { top:clamp(88px,12vh,116px); width:57vw; }
+  .pulse-cinema-heading h1 { font-size:clamp(2.55rem,9vw,3.9rem); line-height:.96; }
+  .pulse-cinema-copy { top:auto; right:18px; bottom:188px; width:min(43vw,190px); transform:none; }
+  .pulse-cinema-description { font-size:clamp(.82rem,3.3vw,.96rem); }
+  .pulse-cinema-macros { right:18px; bottom:clamp(94px,13vh,118px); gap:15px; }
+  .pulse-cinema-macros strong { font-size:1.35rem; }
+  .pulse-cinema-macros > div > span { font-size:7px; }
+}
+@media(max-height:700px) and (min-width:768px) {
+  .pulse-cinema-copy { top:51%; }
+  .pulse-cinema-macros { bottom:92px; }
+}
+
+/* Layered flavour change: ingredients lead, bottle follows, copy settles last. */
+.pulse-cinema-ingredient-image { will-change:transform,opacity,filter; }
+.pulse-cinema-product { will-change:transform,opacity; }
+.pulse-cinema-ingredient-image img { transform-origin:center; }
+.pulse-cinema.is-changing .pulse-cinema-aura { animation:pulseFlavourGlow .8s ease-out both; }
+@keyframes pulseFlavourGlow {
+  0% { opacity:.3; transform:scale(.86); }
+  48% { opacity:1; transform:scale(1.12); }
+  100% { opacity:.48; transform:scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pulse-cinema-macros, .pulse-cinema-copy, .pulse-cinema-heading { animation:none!important; transition:none!important; }
+}
+
+
+/* Coordinated flavour transition + title safe area correction. */
+.pulse-cinema-heading { width:min(31vw,400px); }
+.pulse-cinema-heading h1 {
+  width:100%; max-width:100%;
+  font-size:clamp(2.55rem,3.8vw,4.05rem);
+  line-height:.98; letter-spacing:-.025em;
+  white-space:normal; overflow-wrap:normal; word-break:normal;
+  text-wrap:pretty;
+}
+.pulse-cinema-bottle img,
+.pulse-cinema-ingredient-image,
+.pulse-cinema-ingredient-image img {
+  animation:none !important;
+}
+.pulse-cinema.is-changing .pulse-cinema-aura { animation:none !important; }
+.pulse-cinema-liquid { display:none; }
+@media(max-width:767px) {
+  .pulse-cinema-heading { width:48vw; }
+  .pulse-cinema-heading h1 { font-size:clamp(2.15rem,7.1vw,3.15rem); line-height:1; }
+}
+@media(max-width:380px) {
+  .pulse-cinema-heading { width:46vw; }
+  .pulse-cinema-heading h1 { font-size:clamp(1.95rem,7vw,2.5rem); }
+}
+
+
+/* PULSE scene rebuild: one composition, one coordinated transition. */
+.pulse-cinema-scene { z-index:10; isolation:isolate; }
+.pulse-cinema-scene .pulse-cinema-heading {
+  position:absolute!important; z-index:8; left:50%!important; top:clamp(104px,14.5vh,154px)!important;
+  width:min(92vw,1120px)!important; max-height:none; overflow:visible; transform:translateX(-50%);
+  text-align:center; pointer-events:none;
+}
+.pulse-cinema-scene .pulse-cinema-heading h1 {
+  margin:0 auto; width:100%; max-width:100%; color:var(--flavor-accent);
+  font-family:"Chewy","Lilita One",sans-serif; font-size:clamp(3.4rem,6.1vw,6.8rem);
+  font-weight:400; line-height:.98; letter-spacing:.005em; text-transform:none;
+  text-wrap:balance; overflow-wrap:normal; word-break:normal;
+  text-shadow:0 4px 30px rgba(0,0,0,.18),0 0 42px color-mix(in oklch,var(--flavor-accent) 18%,transparent);
+}
+.pulse-cinema-scene .pulse-cinema-copy {
+  position:absolute!important; z-index:9; top:29.5vh!important; left:50%!important; right:auto!important;
+  bottom:auto!important; width:min(76vw,660px)!important; transform:translateX(-50%)!important;
+  text-align:center; color:var(--flavor-accent); text-shadow:0 2px 18px rgba(0,0,0,.24);
+}
+.pulse-cinema-scene .pulse-cinema-description {
+  margin:0; color:inherit; font-family:"Chewy","Lilita One",sans-serif;
+  font-size:clamp(1.05rem,1.65vw,1.5rem); font-weight:400; line-height:1.15;
+  letter-spacing:.01em; text-wrap:balance;
+}
+.pulse-cinema-scene .pulse-cinema-macros {
+  position:absolute; z-index:9; top:37.5vh; left:50%; right:auto!important; bottom:auto!important;
+  display:flex; align-items:center; justify-content:center; gap:clamp(20px,3vw,38px);
+  transform:translateX(-50%); color:var(--flavor-accent); text-align:center;
+  text-shadow:0 2px 14px rgba(0,0,0,.22); white-space:nowrap;
+}
+.pulse-cinema-scene .pulse-cinema-macros > div { display:flex; flex-direction:column; align-items:center; gap:5px; }
+.pulse-cinema-scene .pulse-cinema-macros strong {
+  display:flex; align-items:baseline; gap:2px; font-size:clamp(1.35rem,2vw,1.9rem);
+  font-weight:800; line-height:1; letter-spacing:-.045em;
+}
+.pulse-cinema-scene .pulse-cinema-macros strong small { margin:0; font-size:.43em; font-weight:700; line-height:1; opacity:.9; }
+.pulse-cinema-scene .pulse-cinema-macros > div > span {
+  font-size:8px; font-weight:800; line-height:1; letter-spacing:.14em; opacity:.9;
+}
+.pulse-cinema-scene .pulse-cinema-macros > i { width:1px; height:30px; background:color-mix(in oklch,var(--flavor-accent) 42%,transparent); }
+.pulse-cinema-scene .pulse-cinema-ingredient-plane { z-index:1; display:grid; place-items:center; }
+.pulse-cinema-scene .pulse-cinema-ingredient-image {
+  position:relative; left:auto; top:auto; width:min(66vw,780px); height:min(68vh,680px);
+}
+.pulse-cinema-scene .pulse-cinema-ingredient-image img {
+  width:100%; height:100%; object-fit:contain; opacity:.86;
+  filter:drop-shadow(0 24px 40px rgba(0,0,0,.24)) saturate(1.08);
+}
+.pulse-cinema-scene .pulse-cinema-product { z-index:3; display:grid; place-items:center; }
+.pulse-cinema-scene .pulse-cinema-bottle {
+  position:relative; left:auto; top:auto; width:auto; height:min(62vh,650px);
+  max-height:650px; aspect-ratio:3/4; transform-origin:center;
+}
+.pulse-cinema-scene .pulse-cinema-bottle img {
+  display:block; width:auto; height:100%; max-width:min(38vw,430px); object-fit:contain;
+  filter:drop-shadow(0 30px 42px rgba(0,0,0,.5)); animation:none!important;
+}
+.pulse-cinema-scene .pulse-cinema-bottle-light { z-index:-1; opacity:.3; }
+.pulse-cinema-add {
+  position:absolute!important; z-index:26; left:50%; top:47.5vh; bottom:auto!important;
+  display:inline-flex!important; align-items:center; justify-content:center; gap:8px;
+  width:auto; min-width:0!important; height:34px!important; min-height:34px!important;
+  margin:0!important; padding:0 13px!important; border:1px solid rgba(255,255,255,.42)!important;
+  border-radius:999px!important; background:rgba(255,255,255,.055)!important;
+  color:#fff!important; box-shadow:none!important; backdrop-filter:blur(12px);
+  font-size:10px!important; font-weight:650!important; letter-spacing:.035em;
+  text-transform:none; transform:translateX(-50%); transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.pulse-cinema-add span { opacity:.72; }
+.pulse-cinema-add:hover { background:rgba(255,255,255,.14)!important; border-color:rgba(255,255,255,.72)!important; box-shadow:none!important; transform:translate(-50%,-1px); }
+.pulse-cinema-bottom { z-index:30; padding-bottom:clamp(12px,2.2vh,22px)!important; }
+.pulse-cinema-bottom > div:first-child { gap:clamp(14px,2vw,24px); }
+.pulse-cinema-dots button { width:7px; height:7px; }
+.pulse-cinema-dots button[aria-current="true"] { width:24px; }
+.pulse-cinema-backdrop { transition:none!important; }
+.pulse-cinema-aura { filter:blur(52px); mix-blend-mode:screen; }
+.pulse-cinema-scene .pulse-cinema-heading,
+.pulse-cinema-scene .pulse-cinema-copy,
+.pulse-cinema-scene .pulse-cinema-macros,
+.pulse-cinema-scene .pulse-cinema-ingredient-image,
+.pulse-cinema-scene .pulse-cinema-bottle { will-change:transform,opacity; }
+@media(max-width:767px) {
+  .pulse-cinema-scene .pulse-cinema-heading {
+    top:clamp(96px,13vh,126px)!important; width:calc(100vw - 28px)!important;
+  }
+  .pulse-cinema-scene .pulse-cinema-heading h1 {
+    font-size:clamp(2.7rem,10.3vw,4.2rem); line-height:.98; letter-spacing:0;
+  }
+  .pulse-cinema-scene .pulse-cinema-copy {
+    top:clamp(26vh,29vh,32vh)!important; width:calc(100vw - 42px)!important;
+  }
+  .pulse-cinema-scene .pulse-cinema-description { font-size:clamp(1rem,4vw,1.22rem); line-height:1.1; }
+  .pulse-cinema-scene .pulse-cinema-macros { top:37vh; gap:19px; }
+  .pulse-cinema-scene .pulse-cinema-macros strong { font-size:1.35rem; }
+  .pulse-cinema-scene .pulse-cinema-macros > div > span { font-size:7px; }
+  .pulse-cinema-scene .pulse-cinema-macros > i { height:25px; }
+  .pulse-cinema-scene .pulse-cinema-ingredient-image { width:106vw; height:54vh; }
+  .pulse-cinema-scene .pulse-cinema-bottle { height:53vh; max-height:440px; }
+  .pulse-cinema-scene .pulse-cinema-bottle img { max-width:62vw; }
+  .pulse-cinema-add { top:45.5vh; height:32px!important; min-height:32px!important; font-size:9px!important; }
+  .pulse-cinema-bottom { padding-bottom:10px!important; }
+}
+@media(max-width:380px) {
+  .pulse-cinema-scene .pulse-cinema-heading h1 { font-size:clamp(2.45rem,9.6vw,3.4rem); }
+  .pulse-cinema-scene .pulse-cinema-macros { top:38vh; }
+  .pulse-cinema-add { top:46.5vh; }
+}
+@media(max-height:700px) and (min-width:768px) {
+  .pulse-cinema-scene .pulse-cinema-heading { top:12vh!important; }
+  .pulse-cinema-scene .pulse-cinema-heading h1 { font-size:clamp(3rem,5vw,5.2rem); }
+  .pulse-cinema-scene .pulse-cinema-copy { top:28vh!important; }
+  .pulse-cinema-scene .pulse-cinema-macros { top:36vh; }
+  .pulse-cinema-scene .pulse-cinema-bottle { height:58vh; }
+  .pulse-cinema-add { top:46vh; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pulse-cinema-scene * { animation:none!important; transition:none!important; }
+  .pulse-cinema-aura { animation:none!important; }
+}
+
+
+
+/* PULSE flavour stage: one stable layout layer, with motion applied to the artwork itself. */
+.pulse-cinema-scene { z-index:10; isolation:isolate; }
+.pulse-cinema-scene .pulse-cinema-ingredient-plane {
+  z-index:1; display:grid; place-items:center;
+}
+.pulse-cinema-scene .pulse-cinema-ingredient-image {
+  position:relative; grid-area:1 / 1; left:auto; top:auto;
+  width:var(--ingredient-width,min(66vw,780px));
+  height:var(--ingredient-height,min(68vh,680px));
+}
+.pulse-cinema-scene .pulse-cinema-ingredient-image img {
+  width:100%; height:100%; object-fit:contain; opacity:.9;
+  filter:drop-shadow(0 24px 40px rgba(0,0,0,.24)) saturate(1.08);
+}
+.pulse-cinema-scene .pulse-cinema-splash {
+  position:absolute; inset:0; z-index:2;
+  display:grid; place-items:center; overflow:visible;
+}
+.pulse-cinema-scene .pulse-cinema-splash img {
+  display:block; width:min(112vw,1240px); height:min(78vh,780px);
+  object-fit:contain; opacity:.94;
+}
+.pulse-cinema-scene .pulse-cinema-product {
+  z-index:3; display:grid; place-items:center;
+}
+.pulse-cinema-scene .pulse-cinema-bottle {
+  position:relative; left:auto; top:auto; width:auto;
+  height:min(54vh,560px); max-height:560px; aspect-ratio:3/4;
+  display:flex; align-items:center; justify-content:center;
+  transform:none; transform-origin:center;
+}
+.pulse-cinema-scene .pulse-cinema-bottle img {
+  display:block; flex:0 0 auto; width:auto; height:100%;
+  max-width:min(32vw,360px); max-height:100%; object-fit:contain;
+  filter:drop-shadow(0 30px 42px rgba(0,0,0,.5));
+}
+.pulse-cinema-scene .pulse-cinema-bottle-light { z-index:-1; opacity:.3; }
+
+.pulse-cinema-scene .pulse-cinema-heading {
+  position:absolute!important; z-index:8;
+  left:clamp(28px,6vw,92px)!important; right:auto!important;
+  top:clamp(145px,23vh,230px)!important;
+  width:min(34vw,450px)!important; margin:0!important;
+  transform:none!important; text-align:left!important;
+}
+.pulse-cinema-scene .pulse-cinema-heading h1 {
+  margin:0; max-width:100%;
+  font-family:"Inter",ui-sans-serif,system-ui,sans-serif!important;
+  font-size:clamp(2.7rem,4.7vw,5.1rem)!important;
+  font-weight:800!important; line-height:.96!important;
+  letter-spacing:-.055em!important; text-align:left!important;
+  text-wrap:balance;
+}
+.pulse-cinema-scene .pulse-cinema-copy {
+  position:absolute!important; z-index:9;
+  left:auto!important; right:clamp(34px,7vw,104px)!important;
+  top:42%!important; bottom:auto!important;
+  width:min(22vw,310px)!important;
+  transform:none!important; text-align:left!important;
+}
+.pulse-cinema-scene .pulse-cinema-description {
+  margin:0; font-family:"Inter",ui-sans-serif,system-ui,sans-serif!important;
+  font-size:clamp(1rem,1.35vw,1.22rem)!important;
+  font-weight:550!important; line-height:1.35!important;
+  letter-spacing:-.025em!important; text-wrap:pretty;
+}
+.pulse-cinema-scene .pulse-cinema-macros {
+  position:absolute!important; z-index:9;
+  left:auto!important; right:clamp(34px,7vw,104px)!important;
+  top:56%!important; bottom:auto!important;
+  display:flex; align-items:center; justify-content:flex-start;
+  gap:clamp(18px,2vw,28px); width:max-content;
+  margin:0!important; transform:none!important; white-space:nowrap;
+}
+.pulse-cinema-scene .pulse-cinema-macros > div {
+  display:flex; flex-direction:column; align-items:flex-start; gap:5px;
+}
+.pulse-cinema-scene .pulse-cinema-macros strong {
+  display:flex; align-items:baseline; gap:2px;
+  font-size:clamp(1.35rem,2vw,1.9rem); font-weight:800;
+  line-height:1; letter-spacing:-.045em;
+}
+.pulse-cinema-scene .pulse-cinema-macros strong small {
+  margin:0; font-size:.43em; font-weight:700; line-height:1; opacity:.9;
+}
+.pulse-cinema-scene .pulse-cinema-macros > div > span {
+  font-size:8px; font-weight:800; line-height:1;
+  letter-spacing:.14em; opacity:.9;
+}
+.pulse-cinema-scene .pulse-cinema-macros > i {
+  width:1px; height:30px;
+  background:color-mix(in oklch,var(--flavor-accent) 42%,transparent);
+}
+.pulse-cinema-add {
+  position:absolute!important; z-index:26;
+  left:auto!important; right:clamp(34px,7vw,104px)!important;
+  top:68%!important; bottom:auto!important;
+  display:inline-flex!important; align-items:center; justify-content:center; gap:8px;
+  width:auto; min-width:0!important; height:34px!important; min-height:34px!important;
+  margin:0!important; padding:0 13px!important;
+  border:1px solid rgba(255,255,255,.42)!important; border-radius:999px!important;
+  background:rgba(255,255,255,.055)!important; color:#fff!important;
+  box-shadow:none!important; backdrop-filter:blur(12px);
+  font-size:10px!important; font-weight:650!important; letter-spacing:.035em;
+  text-transform:none; transform:none!important;
+  transition:background .2s ease,border-color .2s ease;
+}
+.pulse-cinema-add span { opacity:.72; }
+.pulse-cinema-add:hover {
+  background:rgba(255,255,255,.14)!important;
+  border-color:rgba(255,255,255,.72)!important; box-shadow:none!important;
+}
+.pulse-cinema-bottom { z-index:30; padding-bottom:clamp(12px,2.2vh,22px)!important; }
+.pulse-cinema-bottom > div:first-child { gap:clamp(14px,2vw,24px); }
+.pulse-cinema-dots button { width:7px; height:7px; }
+.pulse-cinema-dots button[aria-current="true"] { width:24px; }
+
+/* Fast, layered changeover. The bottle's resting position stays centred. */
+.pulse-cinema-scene { opacity:1; filter:none; }
+.pulse-cinema-scene.is-exiting,
+.pulse-cinema-scene.is-entering { opacity:1; filter:none; }
+.pulse-cinema-scene.is-exiting .pulse-cinema-heading {
+  opacity:0; transform:translate3d(-26px,0,0) scale(.98)!important;
+  transition:opacity .18s ease,transform .22s cubic-bezier(.22,1,.36,1);
+}
+.pulse-cinema-scene.is-exiting .pulse-cinema-copy,
+.pulse-cinema-scene.is-exiting .pulse-cinema-macros {
+  opacity:0; transform:translate3d(24px,8px,0)!important;
+  transition:opacity .16s ease,transform .2s cubic-bezier(.22,1,.36,1);
+}
+.pulse-cinema-scene.is-exiting .pulse-cinema-bottle {
+  opacity:0; transform:translate3d(0,30px,0) scale(.96);
+  transition:opacity .2s ease,transform .22s cubic-bezier(.22,1,.36,1);
+}
+.pulse-cinema-scene.is-exiting [data-ingredient-layer^="blossom"] {
+  opacity:0;
+  transform:translate3d(var(--ingredient-exit-x,0),var(--ingredient-exit-y,12px),0) scale(.96) rotate(var(--ingredient-exit-rotation,3deg));
+  transition:opacity .24s ease,transform .3s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--ingredient-exit-delay,0ms);
+}
+/* Powder and splash compositions stay locked in place during changeovers. */
+.pulse-cinema-scene.is-entering .pulse-cinema-heading {
+  animation:pulseTitleArrive .48s cubic-bezier(.16,1,.3,1) both;
+}
+.pulse-cinema-scene.is-entering .pulse-cinema-copy,
+.pulse-cinema-scene.is-entering .pulse-cinema-macros {
+  animation:pulseInfoArrive .5s .07s cubic-bezier(.16,1,.3,1) both;
+}
+.pulse-cinema-scene.is-entering .pulse-cinema-bottle {
+  animation:pulseBottleArrive .58s cubic-bezier(.16,1,.3,1) both;
+}
+.pulse-cinema-scene.is-entering [data-ingredient-layer^="blossom"] {
+  animation:pulseVanillaBotanicalArrive .68s var(--ingredient-enter-delay,0ms) cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes pulseTitleArrive {
+  from { opacity:0; transform:translate3d(-22px,0,0) scale(.98); }
+  to { opacity:1; transform:none; }
+}
+@keyframes pulseInfoArrive {
+  from { opacity:0; transform:translate3d(22px,8px,0); }
+  to { opacity:1; transform:none; }
+}
+@keyframes pulseBottleArrive {
+  from { opacity:0; transform:translate3d(0,38px,0) scale(.94); }
+  to { opacity:1; transform:none; }
+}
+@keyframes pulseVanillaBotanicalArrive {
+  from { opacity:0; transform:translate3d(var(--ingredient-enter-x,0),var(--ingredient-enter-y,16px),0) scale(.94) rotate(var(--ingredient-entry-rotation,3deg)); filter:blur(3px); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1) rotate(0); filter:blur(0); }
+}
+
+/* Split source cutouts share a canvas so their original edges recompose cleanly. */
+/* Keep Blood Orange as its original unified composition; the cacao powder
+   remains integrated with the source artwork instead of floating separately. */
+#flavours[data-flavor="blood-orange"] .pulse-cinema-ingredient-image {
+  --ingredient-width:min(54vw,645px); --ingredient-height:min(58vh,580px);
+  --ingredient-entry-x:-24px; --ingredient-entry-rotation:-3deg;
+  --ingredient-exit-x:24px; --ingredient-exit-rotation:3deg;
+  top:3vh;
+}
+#flavours[data-flavor="pomegranate"] [data-ingredient-layer="composition"] {
+  --ingredient-width:min(53vw,645px); --ingredient-height:min(58vh,580px);
+  --ingredient-enter-x:28px; --ingredient-enter-y:14px; --ingredient-entry-rotation:4deg;
+  --ingredient-exit-x:-26px; --ingredient-exit-y:-10px; --ingredient-exit-rotation:-3deg;
+  z-index:1; left:-2vw; top:1vh;
+}
+/* Keep the matcha powder integrated with the original pistachio composition. */
+#flavours[data-flavor="matcha"] .pulse-cinema-ingredient-image {
+  --ingredient-width:min(66vw,780px); --ingredient-height:min(52vh,525px);
+  --ingredient-entry-y:28px; --ingredient-entry-rotation:-2deg;
+  --ingredient-exit-y:-20px; --ingredient-exit-rotation:2deg;
+  top:9vh;
+}
+#flavours[data-flavor="vanilla"] [data-ingredient-layer="pods-cream"] {
+  --ingredient-width:min(60vw,725px); --ingredient-height:min(61vh,605px);
+  --ingredient-enter-y:24px; --ingredient-entry-rotation:-2deg;
+  --ingredient-enter-delay:0ms; --ingredient-exit-delay:90ms;
+  --ingredient-exit-y:18px; --ingredient-exit-rotation:2deg;
+  z-index:1;
+}
+#flavours[data-flavor="vanilla"] [data-ingredient-layer="blossom-left"] {
+  --ingredient-width:min(65vw,790px); --ingredient-height:min(66vh,660px);
+  --ingredient-enter-x:-34px; --ingredient-enter-y:-12px; --ingredient-entry-rotation:-4deg;
+  --ingredient-enter-delay:75ms; --ingredient-exit-delay:45ms;
+  --ingredient-exit-x:-30px; --ingredient-exit-y:-10px; --ingredient-exit-rotation:-4deg;
+  z-index:2; left:-3vw; top:-1vh;
+}
+#flavours[data-flavor="vanilla"] [data-ingredient-layer="blossom-right"] {
+  --ingredient-width:min(65vw,790px); --ingredient-height:min(66vh,660px);
+  --ingredient-enter-x:36px; --ingredient-enter-y:12px; --ingredient-entry-rotation:4deg;
+  --ingredient-enter-delay:150ms; --ingredient-exit-delay:0ms;
+  --ingredient-exit-x:32px; --ingredient-exit-y:10px; --ingredient-exit-rotation:4deg;
+  z-index:2; left:3vw; top:1vh;
+}
+@media(max-width:767px) {
+  .pulse-cinema-scene .pulse-cinema-splash img { width:132vw; height:58vh; }
+  .pulse-cinema-scene .pulse-cinema-heading {
+    left:20px!important; top:clamp(100px,13vh,126px)!important;
+    width:calc(100vw - 40px)!important;
+  }
+  .pulse-cinema-scene .pulse-cinema-heading h1 {
+    font-size:clamp(2.45rem,8.8vw,3.6rem)!important;
+  }
+  .pulse-cinema-scene .pulse-cinema-copy {
+    right:20px!important; top:auto!important;
+    bottom:clamp(190px,25vh,230px)!important;
+    width:min(43vw,190px)!important;
+  }
+  .pulse-cinema-scene .pulse-cinema-description {
+    font-size:clamp(.9rem,3.5vw,1.05rem)!important; line-height:1.25!important;
+  }
+  .pulse-cinema-scene .pulse-cinema-macros {
+    right:20px!important; top:auto!important;
+    bottom:clamp(125px,16vh,150px)!important; gap:14px;
+  }
+  .pulse-cinema-scene .pulse-cinema-macros strong { font-size:1.25rem; }
+  .pulse-cinema-scene .pulse-cinema-macros > i { height:24px; }
+  .pulse-cinema-scene .pulse-cinema-ingredient-image { width:var(--mobile-ingredient-width,var(--ingredient-width,106vw)); height:var(--mobile-ingredient-height,var(--ingredient-height,54vh)); }
+  #flavours[data-flavor="blood-orange"] .pulse-cinema-ingredient-image { --mobile-ingredient-width:84vw; --mobile-ingredient-height:43vh; left:-8vw; top:5vh; }
+  #flavours[data-flavor="pomegranate"] [data-ingredient-layer="composition"] { --mobile-ingredient-width:86vw; --mobile-ingredient-height:42vh; left:-1vw; top:3vh; }
+  #flavours[data-flavor="matcha"] .pulse-cinema-ingredient-image { --mobile-ingredient-width:99vw; --mobile-ingredient-height:39vh; top:9vh; }
+  #flavours[data-flavor="vanilla"] [data-ingredient-layer] { --mobile-ingredient-width:86vw; --mobile-ingredient-height:43vh; }
+  .pulse-cinema-scene .pulse-cinema-bottle { height:45vh; max-height:390px; }
+  .pulse-cinema-scene .pulse-cinema-bottle img { max-width:58vw; }
+  .pulse-cinema-add {
+    right:20px!important; top:auto!important;
+    bottom:clamp(78px,10vh,96px)!important;
+    height:32px!important; min-height:32px!important; font-size:9px!important;
+  }
+  .pulse-cinema-bottom { padding-bottom:10px!important; }
+}
+@media(max-width:380px) {
+  .pulse-cinema-scene .pulse-cinema-heading h1 { font-size:clamp(2.25rem,8.6vw,3.2rem)!important; }
+}
+@media(max-height:700px) and (min-width:768px) {
+  .pulse-cinema-scene .pulse-cinema-heading { top:12vh!important; }
+  .pulse-cinema-scene .pulse-cinema-heading h1 { font-size:clamp(2.8rem,5vw,5.2rem)!important; }
+  .pulse-cinema-scene .pulse-cinema-copy { top:37%!important; }
+  .pulse-cinema-scene .pulse-cinema-macros { top:55%!important; }
+  .pulse-cinema-scene .pulse-cinema-bottle { height:48vh; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pulse-cinema-scene, .pulse-cinema-scene * {
+    animation:none!important; transition:none!important;
+  }
+}
+
+
+/* New PULSE artwork: keep the transparent ingredient composition and splash distinct. */
+.pulse-wordmark-logo {
+  width:148px!important;
+  height:35px!important;
+  object-fit:contain;
+  object-position:left center;
+}
+.pulse-cinema-scene .pulse-cinema-ingredient-image {
+  width:min(58vw,700px)!important;
+  height:min(61vh,610px)!important;
+  top:2vh;
+}
+.pulse-cinema-scene .pulse-cinema-ingredient-image img {
+  opacity:.94!important;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.25)) saturate(1.04)!important;
+}
+.pulse-cinema-scene .pulse-cinema-splash img {
+  width:min(56vw,680px)!important;
+  height:min(58vh,590px)!important;
+  object-fit:contain;
+  opacity:.88;
+}
+#flavours[data-flavor="blood-orange"] .pulse-cinema-ingredient-image,
+#flavours[data-flavor="pomegranate"] .pulse-cinema-ingredient-image,
+#flavours[data-flavor="matcha"] .pulse-cinema-ingredient-image,
+#flavours[data-flavor="vanilla"] .pulse-cinema-ingredient-image {
+  left:0!important;
+  top:2vh!important;
+}
+#flavours[data-flavor="blood-orange"] .pulse-cinema-splash img { transform:translate(-4vw,2vh) rotate(-8deg); }
+#flavours[data-flavor="pomegranate"] .pulse-cinema-splash img { transform:translate(4vw,1vh) rotate(7deg); }
+#flavours[data-flavor="matcha"] .pulse-cinema-splash img { transform:translate(-3vw,2vh) rotate(-5deg); }
+#flavours[data-flavor="vanilla"] .pulse-cinema-splash img { transform:translate(3vw,1vh) rotate(5deg); }
+@media(max-width:767px) {
+  .pulse-wordmark-logo { width:118px!important; height:30px!important; }
+  .pulse-cinema-scene .pulse-cinema-ingredient-image {
+    width:92vw!important;
+    height:46vh!important;
+    top:3vh!important;
+  }
+  .pulse-cinema-scene .pulse-cinema-splash img {
+    width:94vw!important;
+    height:43vh!important;
+  }
+  #flavours[data-flavor="blood-orange"] .pulse-cinema-splash img { transform:translate(-4vw,1vh) rotate(-7deg); }
+  #flavours[data-flavor="pomegranate"] .pulse-cinema-splash img { transform:translate(4vw,1vh) rotate(6deg); }
+  #flavours[data-flavor="matcha"] .pulse-cinema-splash img { transform:translate(-2vw,2vh) rotate(-4deg); }
+  #flavours[data-flavor="vanilla"] .pulse-cinema-splash img { transform:translate(2vw,1vh) rotate(4deg); }
+}
+
+
+/* Treat each transparent ingredient composition as one coherent animated artwork layer. */
+.pulse-cinema-scene.is-exiting .pulse-cinema-ingredient-image {
+  opacity:0;
+  transform:translate3d(-9vw,2vh,0) scale(.92) rotate(-6deg);
+  filter:blur(2px);
+  transition:opacity .26s ease,transform .38s cubic-bezier(.22,1,.36,1),filter .26s ease;
+}
+.pulse-cinema-scene.is-exiting .pulse-cinema-splash img {
+  opacity:0!important;
+  transform:translate3d(8vw,-1vh,0) scale(1.12) rotate(8deg)!important;
+  transition:opacity .24s ease,transform .36s cubic-bezier(.22,1,.36,1);
+}
+.pulse-cinema-scene.is-entering .pulse-cinema-ingredient-image {
+  animation:pulseCompositionArrive .72s cubic-bezier(.16,1,.3,1) both;
+}
+.pulse-cinema-scene.is-entering .pulse-cinema-splash img {
+  animation:pulseSplashArrive .68s .08s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes pulseCompositionArrive {
+  from { opacity:0; transform:translate3d(9vw,2vh,0) scale(.9) rotate(6deg); filter:blur(3px); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1) rotate(0); filter:blur(0); }
+}
+@keyframes pulseSplashArrive {
+  from { opacity:0; transform:translate3d(-7vw,-1vh,0) scale(.82) rotate(-7deg); }
+  to { opacity:.88; }
+}
+@media(max-width:767px) {
+  .pulse-cinema-scene.is-exiting .pulse-cinema-ingredient-image {
+    transform:translate3d(-12vw,1vh,0) scale(.9) rotate(-5deg);
+  }
+  .pulse-cinema-scene.is-entering .pulse-cinema-ingredient-image {
+    animation-duration:.62s;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pulse-cinema-scene.is-entering .pulse-cinema-ingredient-image,
+  .pulse-cinema-scene.is-entering .pulse-cinema-splash img {
+    animation:none!important;
+  }
+}
+
+
+/* Layer order: restrained splash behind the animated ingredient artwork, bottle foremost. */
+.pulse-cinema-scene .pulse-cinema-splash { z-index:1!important; }
+.pulse-cinema-scene .pulse-cinema-ingredient-plane { z-index:2!important; }
+.pulse-cinema-scene .pulse-cinema-product { z-index:3!important; }
+.pulse-cinema-scene .pulse-cinema-splash img { opacity:.42!important; animation:pulseSplashDrift 12s ease-in-out infinite; }
+@keyframes pulseSplashDrift {
+  0%,100% { translate:0 0; scale:1; }
+  50% { translate:0 -7px; scale:1.025; }
+}
+.pulse-cinema-scene .pulse-cinema-bottle { height:min(58vh,600px)!important; max-height:600px!important; }
+.pulse-cinema-scene .pulse-cinema-bottle img { max-width:min(36vw,390px)!important; }
+@media(max-width:767px) {
+  .pulse-cinema-scene .pulse-cinema-bottle { height:49vh!important; max-height:420px!important; }
+  .pulse-cinema-scene .pulse-cinema-bottle img { max-width:62vw!important; }
+  .pulse-cinema-scene .pulse-cinema-splash img { opacity:.38!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pulse-cinema-scene .pulse-cinema-splash img { animation:none!important; }
+}
+
+
+/* PULSE flavour transition rebuild */
+.pulse-cinema-scene { z-index: 6; }
+.pulse-cinema-scene > * { will-change: transform, opacity; }
+.pulse-cinema-scene.is-exiting .pulse-cinema-heading,
+.pulse-cinema-scene.is-exiting .pulse-cinema-copy,
+.pulse-cinema-scene.is-exiting .pulse-cinema-macros,
+.pulse-cinema-scene.is-exiting .pulse-cinema-add,
+.pulse-cinema-scene.is-exiting .pulse-cinema-product,
+.pulse-cinema-scene.is-exiting .pulse-ingredient-orbit {
+  opacity: 0;
+  transform: translate3d(0,-24px,0) scale(.97);
+  transition: opacity .42s ease, transform .52s cubic-bezier(.7,0,.2,1);
+}
+.pulse-cinema-scene.is-clearing > * { opacity: 0 !important; transition: opacity .16s ease !important; }
+.pulse-cinema-scene.is-entering .pulse-cinema-heading,
+.pulse-cinema-scene.is-entering .pulse-cinema-copy,
+.pulse-cinema-scene.is-entering .pulse-cinema-macros,
+.pulse-cinema-scene.is-entering .pulse-cinema-add { animation: pulseSceneTextIn .62s cubic-bezier(.16,1,.3,1) both; }
+.pulse-cinema-scene.is-entering .pulse-cinema-product { animation: pulseSceneBottleIn .78s cubic-bezier(.16,1,.3,1) both; }
+.pulse-ingredient-orbit {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .3s ease;
+}
+.ingredient-piece {
+  position: absolute;
+  width: clamp(150px, 21vw, 300px);
+  height: clamp(150px, 21vw, 300px);
+  object-fit: contain;
+  filter: drop-shadow(0 20px 32px rgba(0,0,0,.24));
+}
+.ingredient-piece-a { left: 24%; top: 49%; }
+.ingredient-piece-b { right: 20%; top: 24%; }
+.ingredient-piece-mocha {
+  left: 50%; top: 48%;
+  width: clamp(220px, 31vw, 420px);
+  height: clamp(220px, 31vw, 420px);
+  transform: translate(-50%,-50%);
+}
+.pulse-ingredient-orbit-mocha { z-index: 7; }
+.pulse-cinema-heading { z-index: 12; }
+.pulse-cinema-product { z-index: 10; }
+.pulse-cinema-copy { z-index: 14; }
+.pulse-cinema-macros { z-index: 14; }
+@keyframes pulseSceneTextIn {
+  from { opacity: 0; transform: translate3d(0,24px,0); filter: blur(7px); }
+  to { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
+}
+@keyframes pulseSceneBottleIn {
+  from { opacity: 0; transform: translate3d(0,42px,0) scale(.94); filter: blur(8px); }
+  72% { opacity: 1; transform: translate3d(0,-5px,0) scale(1.015); filter: blur(0); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@media (max-width: 767px) {
+  .ingredient-piece { width: clamp(112px, 30vw, 190px); height: clamp(112px, 30vw, 190px); }
+  .ingredient-piece-a { left: 4%; top: 48%; }
+  .ingredient-piece-b { right: 2%; top: 28%; }
+  .ingredient-piece-mocha { left: 50%; top: 49%; width: 70vw; height: 70vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-cinema-scene.is-exiting *, .pulse-cinema-scene.is-entering * { transition: none !important; animation: none !important; }
+}
+
+
+/* PULSE artwork placement: full-screen ingredient composition; compact static splash behind bottle. */
+#flavours .pulse-cinema-scene { position:absolute; inset:0; isolation:isolate; }
+#flavours .pulse-cinema-ingredient-image {
+  position:absolute!important;
+  inset:0!important;
+  left:0!important;
+  top:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  transform:none!important;
+  z-index:2!important;
+  pointer-events:none!important;
+}
+#flavours .pulse-cinema-ingredient-image img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  opacity:1!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+}
+#flavours .pulse-cinema-splash {
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+#flavours .pulse-cinema-splash img {
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:min(56vw,680px)!important;
+  height:min(58vh,590px)!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  opacity:.42!important;
+  transform:translate(-50%,-50%)!important;
+  animation:none!important;
+  transition:none!important;
+}
+#flavours .pulse-cinema-product { z-index:10!important; }
+#flavours .pulse-cinema-bottle { z-index:11!important; }
+#flavours .pulse-cinema-heading { z-index:12!important; }
+#flavours .pulse-cinema-copy,
+#flavours .pulse-cinema-macros { z-index:14!important; }
+#flavours .pulse-cinema-splash img,
+#flavours .pulse-cinema-ingredient-image img { filter:none!important; }
+@media(max-width:767px) {
+  #flavours .pulse-cinema-ingredient-image {
+    width:100vw!important;
+    height:100dvh!important;
+  }
+  #flavours .pulse-cinema-ingredient-image img { object-fit:contain!important; }
+  #flavours .pulse-cinema-splash img {
+    width:94vw!important;
+    height:43vh!important;
+  }
+}
+
+
+/* Final layer sizing: full-bleed ingredient artwork, compact static splash, bottle in front. */
+#flavours .pulse-cinema-ingredient-image {
+  position:absolute!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  z-index:2!important;
+}
+#flavours .pulse-cinema-ingredient-image img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:0.42!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+}
+#flavours .pulse-cinema-splash {
+  position:absolute!important;
+  inset:0!important;
+  z-index:3!important;
+}
+#flavours .pulse-cinema-splash img {
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:min(56vw,680px)!important;
+  height:min(58vh,590px)!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  opacity:.42!important;
+  transform:translate(-50%,-50%)!important;
+  animation:none!important;
+  transition:none!important;
+}
+#flavours .pulse-cinema-product { z-index:10!important; }
+#flavours .pulse-cinema-bottle { z-index:11!important; }
+@media(max-width:767px) {
+  #flavours .pulse-cinema-ingredient-image,
+  #flavours .pulse-cinema-ingredient-image img {
+    width:100vw!important;
+    height:100dvh!important;
+  }
+  #flavours .pulse-cinema-splash img {
+    width:94vw!important;
+    height:43vh!important;
+  }
+}
+
+
+/* Current direction: use the splash artwork as the sole full-screen flavour layer. */
+#flavours .pulse-cinema-ingredient-image { display:none!important; }
+#flavours .pulse-cinema-splash {
+  position:absolute!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  z-index:2!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+#flavours .pulse-cinema-splash img {
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:0.42!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  filter:none!important;
+}
+#flavours .pulse-cinema-product,
+#flavours .pulse-cinema-bottle { z-index:10!important; }
+@media(max-width:767px) {
+  #flavours .pulse-cinema-splash,
+  #flavours .pulse-cinema-splash img {
+    width:100vw!important;
+    height:100dvh!important;
+  }
+}
+
+
+/* Latest PULSE refinement */
+#flavours .pulse-cinema-splash img {
+  opacity:.28!important;
+}
+#flavours .pulse-cinema-bottle {
+  height:min(74vh,780px)!important;
+  max-height:780px!important;
+}
+#flavours .pulse-cinema-bottle img {
+  max-width:min(46vw,500px)!important;
+}
+#flavours .pulse-cinema-heading h1 {
+  font-family:"Chewy","Lilita One",Impact,sans-serif!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  line-height:.92!important;
+  text-shadow:0 4px 0 rgba(0,0,0,.10),0 0 34px color-mix(in srgb,currentColor 38%,transparent)!important;
+  -webkit-text-stroke:.35px color-mix(in srgb,currentColor 70%,transparent);
+}
+.pulse-wordmark-logo {
+  width:184px!important;
+  height:44px!important;
+}
+.pulse-cinema-scene > * {
+  will-change:auto!important;
+}
+@media(max-width:767px) {
+  .pulse-wordmark-logo { width:146px!important; height:36px!important; }
+  .pulse-header { padding-inline:16px!important; }
+  #flavours .pulse-cinema-bottle {
+    height:64vh!important;
+    max-height:560px!important;
+  }
+  #flavours .pulse-cinema-bottle img {
+    max-width:78vw!important;
+  }
+  
+
+}
+
+/* Latest composition adjustment: centred flavour title, bottle overlaps title, clean splash corner. */
+#flavours .pulse-cinema-heading {
+  left:50%!important;
+  top:clamp(92px,11vh,132px)!important;
+  width:min(92vw,1180px)!important;
+  text-align:center!important;
+  transform:translateX(-50%)!important;
+  z-index:9!important;
+}
+#flavours .pulse-cinema-heading h1 {
+  max-width:100%!important;
+  margin:0 auto!important;
+  font-size:clamp(2.7rem,6.2vw,6.8rem)!important;
+  line-height:.9!important;
+  letter-spacing:-.025em!important;
+  text-wrap:balance!important;
+}
+#flavours .pulse-cinema-product { z-index:11!important; }
+#flavours .pulse-cinema-bottle { z-index:11!important; }
+.pulse-wordmark-logo {
+  width:202px!important;
+  height:49px!important;
+}
+@media(max-width:767px) {
+  .pulse-wordmark-logo { width:164px!important; height:40px!important; }
+  #flavours .pulse-cinema-heading {
+    left:50%!important;
+    top:clamp(88px,10vh,116px)!important;
+    width:calc(100vw - 24px)!important;
+    text-align:center!important;
+  }
+  #flavours .pulse-cinema-heading h1 {
+    font-size:clamp(2.05rem,7.8vw,3.25rem)!important;
+    line-height:.94!important;
+    letter-spacing:-.015em!important;
+  }
+  
+
+}
+
+/* Precise top-centred flavour lockup and final brand sizing. */
+#flavours .pulse-cinema-heading {
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  top:clamp(82px,9vh,112px)!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0 3vw!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  text-align:center!important;
+  transform:none!important;
+  z-index:9!important;
+}
+#flavours .pulse-cinema-heading h1 {
+  width:100%!important;
+  max-width:1200px!important;
+  margin:0 auto!important;
+  text-align:center!important;
+  font-family:"Chewy","Lilita One",Impact,sans-serif!important;
+  font-size:clamp(2.7rem,6.2vw,6.8rem)!important;
+  font-weight:400!important;
+  line-height:.9!important;
+  letter-spacing:0!important;
+  text-wrap:balance!important;
+}
+#flavours .pulse-cinema-copy .pulse-cinema-description {
+  font-family:"Chewy","Lilita One",Impact,sans-serif!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+}
+.pulse-wordmark-logo {
+  width:224px!important;
+  height:54px!important;
+}
+@media(max-width:767px) {
+  .pulse-wordmark-logo { width:180px!important; height:44px!important; }
+  #flavours .pulse-cinema-heading {
+    top:clamp(78px,9vh,104px)!important;
+    padding:0 12px!important;
+  }
+  #flavours .pulse-cinema-heading h1 {
+    font-size:clamp(2.05rem,7.8vw,3.25rem)!important;
+    line-height:.94!important;
+  }
+  
+
+}
+
+/* Bottle interaction and brand cleanup: right-tilted idle bottle, gentle hover lift, compact cart action. */
+.pulse-wordmark-logo {
+  width:260px!important;
+  height:63px!important;
+}
+#flavours .pulse-cinema-bottle {
+  overflow:visible!important;
+  transform-origin:50% 55%;
+}
+#flavours .pulse-cinema-hover-cart {
+  left:50%!important;
+  bottom:3%!important;
+  transform:translate(-50%, 8px)!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0 12px!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:999px!important;
+  background:rgba(16,8,7,.88)!important;
+  color:#fff!important;
+  font-size:10px!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  transition:opacity .18s ease, transform .18s ease!important;
+  white-space:nowrap;
+  z-index:8;
+}
+#flavours .pulse-cinema-bottle.is-bottle-hovered .pulse-cinema-hover-cart {
+  opacity:1!important;
+  pointer-events:auto!important;
+  transform:translate(-50%, 0)!important;
+}
+@media(max-width:767px) {
+  .pulse-wordmark-logo { width:200px!important; height:49px!important; }
+  #flavours .pulse-cinema-hover-cart {
+    opacity:1!important;
+    pointer-events:auto!important;
+    transform:translate(-50%,0)!important;
+  }
+}
+
+
+/* Final PULSE cleanup: crop the source artwork's lower-right watermark corner. */
+#flavours .pulse-cinema-bottle::after,
+#flavours .pulse-cinema-splash::after { content:none!important; display:none!important; }
+#flavours .pulse-cinema-bottle img {
+  clip-path:polygon(0 0,100% 0,100% 89%,88% 89%,88% 100%,0 100%);
+}
+.pulse-wordmark-logo { width:276px!important; height:67px!important; }
+#flavours .pulse-cinema-bottle { transform-origin:50% 55%; }
+@media(max-width:767px) {
+  .pulse-wordmark-logo { width:212px!important; height:52px!important; }
+  #flavours .pulse-cinema-bottle img {
+    clip-path:polygon(0 0,100% 0,100% 89%,88% 89%,88% 100%,0 100%);
+  }
+}
+
+/* Stable flavour switching: animate the complete scene as one layer.
+   This overrides the older competing per-element exit/entry animations. */
+#flavours .pulse-cinema-scene {
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  backface-visibility:hidden;
+  contain:paint;
+  will-change:opacity,transform;
+}
+#flavours .pulse-cinema-scene.is-exiting {
+  opacity:0!important;
+  transform:translate3d(0,12px,0) scale(.985)!important;
+  transition:opacity .28s ease-in,transform .36s cubic-bezier(.4,0,.2,1)!important;
+}
+#flavours .pulse-cinema-scene.is-entering {
+  animation:pulseSceneSwitchIn .58s cubic-bezier(.2,.75,.25,1) both!important;
+}
+#flavours .pulse-cinema-scene.is-exiting > *,
+#flavours .pulse-cinema-scene.is-entering > * {
+  animation:none!important;
+  transition:none!important;
+}
+@keyframes pulseSceneSwitchIn {
+  from { opacity:0; transform:translate3d(0,14px,0) scale(.985); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #flavours .pulse-cinema-scene.is-exiting,
+  #flavours .pulse-cinema-scene.is-entering {
+    animation:none!important;
+    transition:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
+
+
+/* Final interaction and artwork watermark cleanup. */
+#flavours .pulse-cinema-bottle:hover .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle:focus-within .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle.is-bottle-hovered .pulse-cinema-hover-cart {
+  opacity:1!important;
+  pointer-events:auto!important;
+  transform:translate(-50%,0)!important;
+  z-index:30!important;
+}
+#flavours .pulse-cinema-hover-cart {
+  pointer-events:none!important;
+}
+#flavours .pulse-cinema-bottle:hover .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle:focus-within .pulse-cinema-hover-cart {
+  pointer-events:auto!important;
+}
+/* A corner mark is baked into some source artwork; trim only that corner. */
+#flavours .pulse-cinema-splash img,
+#flavours .pulse-cinema-ingredient-art {
+  clip-path:polygon(0 0,100% 0,100% 94%,94% 94%,94% 100%,0 100%);
+}
+@media(max-width:767px) {
+  #flavours .pulse-cinema-hover-cart {
+    opacity:1!important;
+    pointer-events:auto!important;
+    transform:translate(-50%,0)!important;
+  }
+}
+
+
+/* Ingredient artwork is assembled from its separated cutouts. Crop both baked-in
+   corner marks from the complete layer, then let each piece animate independently. */
+#flavours .pulse-cinema-ingredient-particles > div {
+  overflow:hidden!important;
+  clip-path:polygon(0 0,100% 0,100% 91%,90% 91%,90% 100%,10% 100%,10% 91%,0 91%)!important;
+  isolation:isolate;
+}
+#flavours .pulse-cinema-ingredient-particles > div {
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.12));
+}
+#flavours .pulse-cinema-ingredient-particles img {
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+}
+
+/* Keep the scene itself present while ingredient pieces scatter outward. */
+#flavours .pulse-cinema-scene.is-exiting {
+  opacity:1!important;
+  transform:none!important;
+  transition:none!important;
+}
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-heading,
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-copy,
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-macros,
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-product {
+  opacity:0!important;
+  transition:opacity .28s ease!important;
+}
+
+
+/* Restore the original 10-degree product lean from the first showcase build. */
+#flavours .pulse-cinema-product .bottle-image {
+  filter:drop-shadow(0 16px 18px rgba(0,0,0,.28)) drop-shadow(0 38px 42px rgba(0,0,0,.34))!important;
+}
+
+
+/* Match Why PULSE display text to the live flavour-heading typography. */
+.why-pulse .font-display {
+  font-family: "Chewy", "Lilita One", Impact, sans-serif!important;
+  font-weight: 400!important;
+}
+
+/* Cinematic polish v2 (on pulse-migration): directional flavour transitions,
+   visible cart action, larger dot tap targets. Grain/vignette/aura and the
+   scene exit/enter system above are Farhan's migration work and stay as-is. */
+#flavours .pulse-cinema-scene[data-direction="1"] { --pulse-dir: 1; }
+#flavours .pulse-cinema-scene[data-direction="-1"] { --pulse-dir: -1; }
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-heading,
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-copy,
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-macros {
+  transform: translate3d(calc(var(--pulse-dir, 1) * -38px), 0, 0) !important;
+  transition: opacity .28s ease, transform .36s cubic-bezier(.4,0,.2,1) !important;
+}
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-heading,
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-copy,
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-macros {
+  animation: pulseSceneDirectionalIn .58s cubic-bezier(.16,1,.3,1) both !important;
+}
+@keyframes pulseSceneDirectionalIn {
+  from { opacity: 0; transform: translate3d(calc(var(--pulse-dir, 1) * 38px), 10px, 0); filter: blur(6px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+/* Add to cart: always visible (was hover-only on desktop, so reviewers and
+   keyboard users could miss it entirely); hover still lifts it. */
+#flavours .pulse-cinema-hover-cart {
+  opacity: .92 !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, 0) !important;
+}
+#flavours .pulse-cinema-bottle:hover .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle:focus-within .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle.is-bottle-hovered .pulse-cinema-hover-cart {
+  opacity: 1 !important;
+}
+/* Flavour dots: keep the small visual dot, grow the tap target to ~28px. */
+#flavours .pulse-cinema-dots button {
+  height: 28px;
+  width: 11px;
+  padding: 10px 2px;
+  background-clip: content-box;
+  box-sizing: border-box;
+}
+#flavours .pulse-cinema-dots button[aria-current="true"] { width: 28px; }
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-cinema-scene.is-exiting .pulse-cinema-heading,
+  #flavours .pulse-cinema-scene.is-exiting .pulse-cinema-copy,
+  #flavours .pulse-cinema-scene.is-exiting .pulse-cinema-macros {
+    transform: none !important;
+    transition: none !important;
+  }
+  #flavours .pulse-cinema-scene.is-entering .pulse-cinema-heading,
+  #flavours .pulse-cinema-scene.is-entering .pulse-cinema-copy,
+  #flavours .pulse-cinema-scene.is-entering .pulse-cinema-macros {
+    animation: none !important;
+  }
+}
+
+/* Cinematic polish v3 (on cinematic-polish-v2): grouped subtitle+macros info
+   block, per-particle scatter/bob, splash crossfade, bottle exit/enter.
+   Flavour headline rules are deliberately not touched here. */
+/* Grouped info block: subtitle, divider, macros as one editorial unit on the
+   right, where the subtitle already lived. Macros no longer sit bottom-right. */
+#flavours .pulse-cinema-info {
+  right: clamp(28px, 6.2vw, 96px);
+  top: 47%;
+  width: min(24vw, 330px);
+  transform: translateY(-20%);
+  text-align: left;
+}
+#flavours .pulse-cinema-info-divider {
+  display: block;
+  height: 1px;
+  margin: 20px 0 18px;
+  background: currentColor;
+  opacity: .35;
+}
+#flavours .pulse-cinema-info .pulse-cinema-macros {
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: clamp(14px, 1.6vw, 24px);
+  text-align: left;
+}
+#flavours .pulse-cinema-info .pulse-cinema-macros strong {
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+}
+/* Framer Motion owns the grouped info block's enter and exit motion.
+   The legacy CSS override that pinned macro opacity caused a mismatch. */
+@keyframes pulseInfoMacrosIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+/* Bottle exit/enter is driven by framer-motion on the bottle art; stop the
+   older scene rule fading the whole product layer out from under it. */
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-product {
+  opacity: 1 !important;
+  transition: none !important;
+}
+/* Splash layers cross-fade (framer-motion on the layer wrapper); the img
+   keeps its existing sizing/opacity rules. */
+#flavours .pulse-cinema-splash-layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity, transform;
+}
+@media (max-width: 767px) {
+  #flavours .pulse-cinema-info {
+    top: auto;
+    right: 18px;
+    bottom: 104px;
+    width: min(52vw, 220px);
+    transform: none;
+    text-align: right;
+  }
+  #flavours .pulse-cinema-info-divider { margin: 14px 0 12px; }
+  #flavours .pulse-cinema-info .pulse-cinema-macros {
+    justify-content: flex-end;
+    gap: 12px;
+    text-align: right;
+  }
+  #flavours .pulse-cinema-info .pulse-cinema-macros strong { font-size: 1.15rem; }
+  #flavours .pulse-cinema-info .pulse-cinema-macros > div > span { font-size: 7px; }
+}
+@media (max-height: 700px) and (min-width: 768px) {
+  #flavours .pulse-cinema-info { top: 44%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-cinema-scene.is-entering .pulse-cinema-info,
+  #flavours .pulse-cinema-scene.is-entering .pulse-cinema-info .pulse-cinema-macros {
+    animation: none !important;
+  }
+}
+
+/* Cinematic polish v4 (on cinematic-polish-v2): 25deg bottle tilt,
+   full-screen ingredient scatter with sliced central mass, bottle width
+   normalisation support, single-owner (framer-motion) flavour transition.
+   Flavour headline rules are deliberately not touched here. */
+
+/* Background/aura are now stacked framer crossfade layers with fresh class
+   names, so legacy backdrop/aura rules (incl. opacity !important) cannot
+   fight the crossfade. Resting values match the previous layers. */
+#flavours .pulse-cinema-bg-layer { z-index: 0; }
+#flavours .pulse-cinema-aura-layer {
+  z-index: 1;
+  mix-blend-mode: screen;
+  filter: blur(54px);
+}
+
+/* Scene itself no longer animates or clips: framer owns every layer.
+   contain:paint would clip scattering pieces to the scene box. */
+#flavours .pulse-cinema-scene { contain: none; }
+#flavours .pulse-cinema-scene.is-exiting,
+#flavours .pulse-cinema-scene.is-entering {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Ingredient stage: remove the box clip that trapped the scatter.
+   The baked-in corner watermark crop moves onto each particle image
+   (same stage-relative polygon as before, so resting look is unchanged
+   and the mark stays cropped while pieces fly). */
+#flavours .pulse-cinema-ingredient-particles > div {
+  overflow: visible !important;
+  clip-path: none !important;
+  filter: none !important;
+}
+#flavours .pulse-cinema-particle-img {
+  /* The square image canvas now matches this clipping coordinate space. */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+/* Shadow from the composited particle silhouette (slices included),
+   replacing the old whole-stage drop-shadow. */
+#flavours .pulse-cinema-particle-bob {
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .12));
+}
+
+/* Bottle tilt is exactly 25deg from framer; remove the legacy CSS lean. */
+
+/* Neutralise legacy scene animations that fought framer on the product,
+   bottle and splash layers. */
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-product,
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-product,
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-bottle,
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-bottle,
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-ingredient-image,
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-ingredient-image {
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-splash img,
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-splash img {
+  opacity: .28 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Grouped info block, framer-owned. Class names no longer match the
+   legacy copy/macros scene rules; values below replicate the effective
+   resting layout from ef4d93e (legacy !important rules meant the block
+   actually sat right:7vw / top:42% / width:22vw on desktop). */
+#flavours .pulse-cinema-info {
+  z-index: 14;
+  left: auto;
+  right: clamp(34px, 7vw, 104px);
+  top: 42%;
+  bottom: auto;
+  width: min(22vw, 310px);
+  text-align: left;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .24);
+  transition: color .6s ease;
+  animation: none !important;
+}
+#flavours .pulse-cinema-info-description-stack { display: grid; }
+#flavours .pulse-cinema-info-description {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+  transition: color .6s ease;
+}
+#flavours .pulse-cinema-info-divider {
+  transition: background-color .6s ease;
+}
+#flavours .pulse-cinema-info-macros {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: clamp(14px, 1.6vw, 24px);
+  width: max-content;
+  white-space: nowrap;
+  text-align: left;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .22);
+  transition: color .6s ease;
+}
+#flavours .pulse-cinema-info-macros > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+#flavours .pulse-cinema-info-macros strong {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+#flavours .pulse-cinema-info-macros strong small {
+  margin: 0;
+  font-size: .43em;
+  font-weight: 700;
+  line-height: 1;
+  opacity: .9;
+}
+#flavours .pulse-cinema-info-macros > div > span {
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .14em;
+  opacity: .9;
+}
+@media (max-width: 767px) {
+  #flavours .pulse-cinema-info {
+    right: 20px;
+    top: auto;
+    bottom: clamp(190px, 25vh, 230px);
+    width: min(43vw, 190px);
+  }
+  #flavours .pulse-cinema-info-description {
+    font-size: clamp(.9rem, 3.5vw, 1.05rem);
+    line-height: 1.25;
+  }
+  #flavours .pulse-cinema-info-macros { gap: 12px; }
+  #flavours .pulse-cinema-info-macros strong { font-size: 1.15rem; }
+  #flavours .pulse-cinema-info-macros > div > span { font-size: 7px; }
+}
+@media (max-height: 700px) and (min-width: 768px) {
+  #flavours .pulse-cinema-info { top: 37%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-cinema-info,
+  #flavours .pulse-cinema-info-description,
+  #flavours .pulse-cinema-info-divider,
+  #flavours .pulse-cinema-info-macros {
+    transition: none;
+  }
+}
+
+/* Preview build trigger for visual transition inspection. */
+
+/* Cinematic polish v5: staged burst transition (no wedge slicing).
+   Large ingredient layers burst/contract whole, synced with the splash;
+   small cutouts scatter full-screen. Choreography is framer-owned in
+   PulseShowcase; this only hints compositing for the splash layer.
+   Flavour headline rules are deliberately not touched here. */
+#flavours .pulse-cinema-splash-layer {
+  will-change: transform, opacity, filter;
+}
+
+/* Cinematic polish v6: real ingredient separation (watershed pieces +
+   vanilla extras, no blur on ingredient layers), hover-reveal add to
+   cart, minimal pulse navigation. Flavour headline rules are
+   deliberately not touched here. */
+
+/* Add to cart: invisible until the bottle is hovered/focused, then a
+   minimal transparent glass pill rises in at the bottle base. Touch /
+   no-hover devices keep it subtly visible. */
+#flavours .pulse-cinema-hover-cart {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(-50%, 8px) !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 14px !important;
+  border: 1px solid rgba(255, 255, 255, .25) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .07) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em;
+  transition: opacity .25s ease, transform .25s cubic-bezier(.16, 1, .3, 1),
+    background .2s ease, border-color .2s ease !important;
+}
+#flavours .pulse-cinema-bottle:hover .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle:focus-within .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle.is-bottle-hovered .pulse-cinema-hover-cart {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, 0) !important;
+}
+#flavours .pulse-cinema-hover-cart:hover {
+  background: rgba(255, 255, 255, .16) !important;
+  border-color: rgba(255, 255, 255, .45) !important;
+}
+@media (hover: none) {
+  #flavours .pulse-cinema-hover-cart {
+    opacity: .85 !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, 0) !important;
+  }
+}
+
+/* Bottom navigation: one slim glass pill. Small chevrons, 5px dots,
+   active dot stretches to a short accent bar with a soft sonar pulse
+   ring, tiny tabular index. Invisible padding keeps tap targets. */
+#flavours .pulse-cinema-bottom {
+  padding-bottom: clamp(14px, 2.4vh, 24px) !important;
+}
+#flavours .pulse-cinema-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px;
+  background: rgba(16, 8, 7, .32);
+  backdrop-filter: blur(14px);
+}
+#flavours .pulse-cinema-nav-arrow {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px;
+  border: none !important;
+  border-radius: 999px;
+  background: transparent !important;
+  color: rgba(255, 255, 255, .75) !important;
+  transition: color .2s ease, background .2s ease;
+}
+#flavours .pulse-cinema-nav-arrow:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, .1) !important;
+}
+#flavours .pulse-cinema-dots { gap: 7px; }
+#flavours .pulse-cinema-dots button {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  box-sizing: content-box;
+  background-clip: border-box;
+  cursor: pointer;
+  transition: width .35s cubic-bezier(.16, 1, .3, 1), background .3s ease;
+}
+/* Invisible tap target around each small dot. */
+#flavours .pulse-cinema-dots button::before {
+  content: "";
+  position: absolute;
+  inset: -11px -5px;
+}
+#flavours .pulse-cinema-dots button[aria-current="true"] {
+  width: 18px;
+}
+/* Sonar pulse ring in the flavour accent colour. */
+#flavours .pulse-cinema-dots button[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -4px -3px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  opacity: 0;
+  animation: pulseNavSonar 2.2s cubic-bezier(.16, 1, .3, 1) infinite;
+  pointer-events: none;
+}
+@keyframes pulseNavSonar {
+  0% { transform: scale(.72); opacity: .55; }
+  70% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+#flavours .pulse-cinema-nav-index {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, .6);
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-cinema-dots button[aria-current="true"]::after {
+    animation: none;
+  }
+  #flavours .pulse-cinema-hover-cart {
+    transition: none !important;
+  }
+}
+
+/* Cinematic polish v7: smoother flavour transition. The per-piece
+   drop-shadow filter forced a repaint of 12-14 full-canvas layers on
+   every animation frame (major jank source); removing it keeps the
+   scatter on the compositor. Animated wrappers get will-change so
+   transforms/opacity stay GPU-composited. Headline rules untouched. */
+#flavours .pulse-cinema-particle-bob {
+  filter: none;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+#flavours .pulse-cinema-particle-scatter,
+#flavours .pulse-cinema-bottle-art,
+#flavours .pulse-cinema-splash-layer {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Cinematic polish v8: performance pass + Why PULSE. Lag audit fixes
+   that keep the resting look: full-screen mix-blend/blur layers forced
+   the compositor to re-blend/re-blur the whole viewport every frame
+   the scene animated. The gradients underneath are already soft, so
+   dropping the filters is visually near-identical. Headline rules
+   untouched. */
+/* Grain: static noise, no soft-light blend over the animated scene. */
+#flavours .pulse-cinema-grain { mix-blend-mode: normal; }
+/* Aura + bottle light: radial gradients need no 54px blur filter. */
+#flavours .pulse-cinema-aura-layer { filter: none; mix-blend-mode: normal; }
+#flavours .pulse-cinema-bottle-light { filter: none; mix-blend-mode: normal; }
+/* Bottle drop-shadow filter repainted on every travel/hover frame;
+   the blurred shadow ellipse under the bottle already grounds it. */
+#flavours .pulse-cinema-bottle img { filter: none; }
+/* will-change only where motion is continuous or transitioning:
+   piece imgs and bob wrappers no longer each hold a permanent layer. */
+#flavours .pulse-cinema-particle-img { will-change: auto; }
+#flavours .pulse-cinema-particle-bob { will-change: auto; }
+#flavours .pulse-cinema-scene > * { will-change: auto; }
+#flavours.is-changing .pulse-cinema-particle-scatter,
+#flavours.is-changing .pulse-cinema-bottle-art,
+#flavours.is-changing .pulse-cinema-splash-layer {
+  will-change: transform, opacity;
+}
+/* Why PULSE: skip rendering offscreen flavour chapters until near. */
+.why-pulse-flavour {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100svh;
+}
+
+
+/* PULSE interaction + transition ownership: final overrides.
+   Framer Motion owns the bottle and scene choreography. Legacy scene CSS
+   must not hide the product or cancel child transitions while it exits. */
+#flavours .pulse-cinema-scene {
+  contain: none !important;
+}
+#flavours .pulse-cinema-scene.is-exiting,
+#flavours .pulse-cinema-scene.is-entering {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-product,
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-product {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#flavours .pulse-cinema-bottle {
+  overflow: visible !important;
+  pointer-events: auto !important;
+  transform-origin: 50% 55%;
+}
+#flavours .pulse-cinema-hover-cart {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 3% !important;
+  z-index: 60 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate(-50%, 8px) !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 13px !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 999px !important;
+  background: rgba(16,8,7,.78) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.16,1,.3,1), visibility 0s linear .25s !important;
+}
+#flavours .pulse-cinema-bottle:hover .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle:focus-within .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle.is-bottle-hovered .pulse-cinema-hover-cart {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, 0) !important;
+  transition-delay: 0s !important;
+}
+#flavours .pulse-cinema-hover-cart:hover {
+  background: rgba(255,255,255,.16) !important;
+  border-color: rgba(255,255,255,.48) !important;
+}
+@media (hover: none) {
+  #flavours .pulse-cinema-hover-cart {
+    opacity: .92 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, 0) !important;
+    transition-delay: 0s !important;
+  }
+}
+
+
+/* The bottle artwork is the cart control. No secondary cart UI. */
+#flavours button.pulse-cinema-bottle {
+  appearance: none; border: 0; padding: 0; margin: 0; background: transparent;
+  color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; pointer-events: auto !important;
+  transform-origin: 50% 55%;
+}
+#flavours button.pulse-cinema-bottle:focus-visible {
+  outline: 2px solid rgba(255,255,255,.8); outline-offset: 7px; border-radius: 12px;
+}
+#flavours button.pulse-cinema-bottle:disabled { cursor: wait; }
+#flavours button.pulse-cinema-bottle > * { pointer-events: none; }
+#flavours button.pulse-cinema-bottle .pulse-cinema-bottle-art { pointer-events: none; }
+#flavours button.pulse-cinema-bottle img { user-select: none; }
+
+
+/* PULSE transition + bottle affordance correction (single motion owner). */
+#flavours .pulse-cinema-scene.is-exiting .pulse-cinema-heading,
+#flavours .pulse-cinema-scene.is-entering .pulse-cinema-heading {
+  animation: none !important;
+  transform: none !important;
+  transition: opacity .24s ease !important;
+}
+#flavours .pulse-cinema-hover-cart {
+  position: absolute !important;
+  left: auto !important;
+  right: -7% !important;
+  bottom: 27% !important;
+  z-index: 60 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 13px 0 10px !important;
+  border: 1px solid rgba(255,255,255,.32) !important;
+  border-radius: 999px !important;
+  background: rgba(20,12,12,.72) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16) !important;
+  backdrop-filter: blur(14px);
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(0,8px,0) scale(.94) !important;
+  transition: opacity .2s ease, transform .24s cubic-bezier(.16,1,.3,1), visibility 0s linear .24s !important;
+}
+#flavours .pulse-cinema-cart-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.14);
+}
+#flavours .pulse-cinema-cart-icon svg:last-child {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  padding: 1px;
+  border-radius: 50%;
+  background: #fff;
+  color: #211615;
+}
+#flavours .pulse-cinema-bottle:hover .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle:focus-visible .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-bottle.is-bottle-hovered .pulse-cinema-hover-cart {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate3d(0,0,0) scale(1) !important;
+  transition-delay: 0s !important;
+}
+@media (hover: none) {
+  #flavours .pulse-cinema-hover-cart {
+    opacity: .96 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition-delay: 0s !important;
+  }
+}
+@media (max-width: 767px) {
+  #flavours .pulse-cinema-hover-cart {
+    right: -3% !important;
+    bottom: 25% !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 10px 0 8px !important;
+    font-size: 8px !important;
+  }
+}
+
+
+/* Simplified PULSE motion: bottle stays in place; no scene choreography. */
+#flavours .pulse-cinema-scene,
+#flavours .pulse-cinema-scene.is-exiting,
+#flavours .pulse-cinema-scene.is-entering,
+#flavours .pulse-cinema-scene.is-clearing {
+  opacity: 1 !important; visibility: visible !important; transform: none !important;
+  animation: none !important; transition: none !important; contain: none !important;
+  will-change: auto !important;
+}
+#flavours .pulse-cinema-scene.is-exiting *,
+#flavours .pulse-cinema-scene.is-entering *,
+#flavours .pulse-cinema-scene.is-clearing * { animation: none !important; }
+#flavours .pulse-cinema-hover-cart,
+#flavours .pulse-cinema-cart-icon { display: none !important; }
+#flavours button.pulse-cinema-bottle { overflow: visible !important; cursor: pointer; }
+#flavours .pulse-cinema-particle-bob { filter: none !important; will-change: transform; }
+#flavours .pulse-cinema-particle-img { will-change: auto !important; }
+#flavours .pulse-cinema-bottle-art { backface-visibility: hidden; will-change: opacity, transform; }
+
+
+/* Bottle hover is a small material response, not a second control. */
+#flavours button.pulse-cinema-bottle .bottle-image {
+  transition: filter .22s ease;
+}
+#flavours button.pulse-cinema-bottle:hover .bottle-image,
+#flavours button.pulse-cinema-bottle:focus-visible .bottle-image {
+  filter: brightness(1.045) drop-shadow(0 18px 22px rgba(0,0,0,.3)) !important;
+}
+
+
+
+
+
+/* One lightweight, continuous bottle motion. Ingredients are static-free:
+   no per-piece image layers are mounted in the active showcase. */
+@keyframes pulseBottleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(.28deg); }
+}
+#flavours button.pulse-cinema-bottle .bottle-image {
+  animation: pulseBottleFloat 5.8s ease-in-out infinite !important;
+  transform-origin: 50% 92%;
+  backface-visibility: hidden;
+}
+
+
+/* Lightweight idle motion for separated ingredient artwork.
+   CSS transform-only animation replaces per-piece Framer loops and filters. */
+#flavours .pulse-cinema-particle-bob {
+  animation-name: pulseIngredientFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  backface-visibility: hidden;
+}
+#flavours .pulse-cinema-particle-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 80% 88%, 80% 100%, 0 100%);
+  user-select: none;
+}
+@keyframes pulseIngredientFloat {
+  from { transform: translate3d(0, 0, 0) rotate(-.45deg); }
+  to { transform: translate3d(0, -7px, 0) rotate(.55deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-cinema-particle-bob { animation: none !important; }
+}
+
+
+/* Keep the rotated bottle wrapper fitted to the artwork canvas. */
+@media (max-width: 767px) {
+  #flavours .pulse-cinema-bottle-art > div > div {
+    width: min(66vw, 340px);
+  }
+}
+
+
+/* Step 2: liquid morph + pulse-line nav. Transform/opacity only.
+   Headline text/font rules untouched; wrapper motion is framer-owned. */
+#flavours .pulse-cinema-heading h1 { will-change: transform, opacity; }
+#flavours .pulse-cinema-info { will-change: transform, opacity; }
+#flavours .pulse-cinema-bg-layer,
+#flavours .pulse-cinema-aura-layer,
+#flavours .pulse-cinema-bottle-light { will-change: opacity; }
+#flavours .pulse-ecg-nav {
+  display: flex; align-items: center; gap: 6px;
+  background: none; border: none; box-shadow: none;
+}
+#flavours .pulse-ecg-arrow {
+  width: 28px !important; height: 28px !important; min-width: 28px;
+  border: none !important; background: transparent !important;
+  color: rgba(255,255,255,.55) !important; border-radius: 999px;
+  transition: color .2s ease;
+}
+#flavours .pulse-ecg-arrow:hover { color: #fff !important; background: transparent !important; }
+#flavours .pulse-ecg-track { position: relative; width: min(280px, 62vw); height: 36px; }
+#flavours .pulse-ecg-svg { position: absolute; inset: 2px 0; width: 100%; height: 32px; overflow: visible; }
+#flavours .pulse-ecg-seg { transition: stroke .45s ease, stroke-width .45s ease, opacity .45s ease; }
+#flavours .pulse-ecg-seg.is-active {
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: pulseEcgBeat 1.9s ease-in-out infinite;
+}
+@keyframes pulseEcgBeat {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+#flavours .pulse-ecg-buttons {
+  position: absolute; inset: 0; display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+#flavours .pulse-ecg-buttons button {
+  appearance: none; border: 0; padding: 0; margin: 0;
+  background: transparent; cursor: pointer; height: 36px;
+  -webkit-tap-highlight-color: transparent;
+}
+#flavours .pulse-ecg-buttons button:focus-visible {
+  outline: 2px solid rgba(255,255,255,.8); outline-offset: -2px; border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-ecg-seg.is-active { animation: none; }
+}
+/* Lag root cause (measured): legacy double drop-shadow filter on the
+   floating bottle image repainted the full bottle every frame
+   (30fps idle -> 62fps with bottle hidden). Shadow ellipse grounds it. */
+#flavours button.pulse-cinema-bottle .bottle-image { filter: none !important; }
+#flavours button.pulse-cinema-bottle:hover .bottle-image,
+#flavours button.pulse-cinema-bottle:focus-visible .bottle-image {
+  filter: brightness(1.045) !important;
+}
+
+/* Step 3: separated floating ingredients + bottle Add-to-cart pill.
+   Transform/opacity only. No blur/drop-shadow/backdrop-filter on pieces. */
+#flavours .pulse-ingredient-piece { will-change: transform, opacity; }
+#flavours .pulse-ingredient-float {
+  animation-name: pulsePieceFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  backface-visibility: hidden;
+}
+@keyframes pulsePieceFloat {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--fx, 0px), var(--fy, -6px), 0) rotate(var(--fr, .5deg)); }
+}
+#flavours.is-tab-hidden .pulse-ingredient-float,
+#flavours.is-tab-hidden button.pulse-cinema-bottle .bottle-image {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-ingredient-float { animation: none !important; }
+}
+
+/* Bottle hover: lift via independent scale property (float animation keeps
+   owning transform), brightness only, glow layer opacity up. */
+#flavours button.pulse-cinema-bottle .bottle-image {
+  transition: filter .22s ease, scale .28s cubic-bezier(.22,1,.36,1);
+}
+#flavours button.pulse-cinema-bottle:hover .bottle-image,
+#flavours button.pulse-cinema-bottle:focus-visible .bottle-image {
+  scale: 1.02;
+}
+#flavours .pulse-cinema-bottle-light { transition: opacity .3s ease; }
+#flavours:has(button.pulse-cinema-bottle:hover) .pulse-cinema-bottle-light,
+#flavours:has(button.pulse-cinema-bottle:focus-visible) .pulse-cinema-bottle-light {
+  opacity: .52 !important;
+}
+
+/* Transparent Add-to-cart pill ON the bottle, revealed on hover/focus. */
+#flavours .pulse-add-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  z-index: 20;
+  transform: translate(-50%, 10px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.45);
+  background: rgba(12,8,6,.34);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .24s ease, transform .28s cubic-bezier(.22,1,.36,1);
+}
+#flavours button.pulse-cinema-bottle:hover .pulse-add-pill,
+#flavours button.pulse-cinema-bottle:focus-visible .pulse-add-pill {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (hover: none) {
+  #flavours .pulse-add-pill { opacity: .88; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-add-pill { transition: opacity .01s linear; transform: translate(-50%, 0); }
+  #flavours button.pulse-cinema-bottle:hover .bottle-image { scale: 1; }
+}
+#flavours .pulse-ingredient-piece { will-change: auto; }
+#flavours.is-transitioning .pulse-ingredient-float { animation-play-state: paused !important; }
+#flavours button.pulse-cinema-bottle:focus-visible { outline: none !important; }
+#flavours .pulse-add-pill { left: 46%; bottom: 17%; }
+
+/* Step 4: cinematic bottle float + shadow sync + magnetic tilt.
+   Transform/opacity only; ingredient pieces untouched. */
+#flavours .pulse-cinema-bottle-art { perspective: 1100px; }
+#flavours .pulse-bottle-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+#flavours .pulse-bottle-float {
+  animation: pulseBottleDrift 8.4s ease-in-out infinite;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+@keyframes pulseBottleDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.2deg); }
+  28% { transform: translate3d(3px, -9px, 0) rotate(.4deg); }
+  55% { transform: translate3d(-2px, -13px, 0) rotate(1.5deg); }
+  78% { transform: translate3d(-4px, -5px, 0) rotate(.1deg); }
+}
+/* Shadow synced opposite the float (same 8.4s timeline). */
+#flavours .pulse-cinema-bottle-shadow {
+  animation: pulseBottleShadow 8.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes pulseBottleShadow {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: .7; }
+  28% { transform: translateX(-52%) scale(.88); opacity: .54; }
+  55% { transform: translateX(-49%) scale(.8); opacity: .44; }
+  78% { transform: translateX(-51%) scale(.94); opacity: .62; }
+}
+/* Old regular bob on the image is replaced by the wrapper drift. */
+#flavours button.pulse-cinema-bottle .bottle-image { animation: none !important; }
+/* Light sheen follows cursor (opacity layer only). */
+#flavours .pulse-bottle-sheen {
+  background: radial-gradient(58% 42% ellipse at var(--sheen-x, 50%) var(--sheen-y, 45%),
+    rgba(255,255,255,.16), rgba(255,255,255,.05) 45%, transparent 72%);
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+#flavours:has(button.pulse-cinema-bottle:hover) .pulse-bottle-sheen { opacity: 1; }
+#flavours.is-tab-hidden .pulse-bottle-float,
+#flavours.is-tab-hidden .pulse-cinema-bottle-shadow {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours .pulse-bottle-float,
+  #flavours .pulse-cinema-bottle-shadow { animation: none !important; }
+  #flavours .pulse-bottle-sheen { display: none; }
+}
+@media (hover: none) {
+  #flavours .pulse-bottle-sheen { display: none; }
+}
+
+
+/* Step 6: smoothness. Root causes measured on Faran's laptop class
+   hardware: a drop-shadow FILTER on the ingredient wrapper repainted
+   the whole ~700px piece stage every transition frame; clip-paths on
+   wrapper + full-screen splash forced clip repaints while scaling;
+   the bottle shadow was a blur-[18px] filter animated every float
+   frame; 22 elements held permanent will-change layers; info colour
+   transitions repainted text for .6s per change. All removed/scoped
+   below, resting look preserved. Vanilla headline colour is set in
+   PulseShowcase (#E6CE9F, juice-sampled golden cream). */
+#flavours .pulse-cinema-ingredient-particles > div {
+  filter: none !important;
+  clip-path: none !important;
+}
+#flavours .pulse-cinema-splash img { clip-path: none !important; }
+#flavours .pulse-cinema-bottle-shadow {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.5) 0%, rgba(0,0,0,.28) 55%, transparent 72%);
+  filter: none;
+}
+#flavours .pulse-cinema-heading h1,
+#flavours .pulse-cinema-info,
+#flavours .pulse-cinema-bg-layer,
+#flavours .pulse-cinema-aura-layer,
+#flavours .pulse-cinema-bottle-light,
+#flavours .pulse-cinema-splash-layer,
+#flavours .pulse-cinema-bottle-art,
+#flavours .pulse-bottle-tilt,
+#flavours .pulse-cinema-ingredient-particles img { will-change: auto; }
+#flavours.is-transitioning .pulse-cinema-heading h1,
+#flavours.is-transitioning .pulse-cinema-info,
+#flavours.is-transitioning .pulse-cinema-bg-layer,
+#flavours.is-transitioning .pulse-cinema-aura-layer,
+#flavours.is-transitioning .pulse-cinema-bottle-light,
+#flavours.is-transitioning .pulse-cinema-splash-layer,
+#flavours.is-transitioning .pulse-cinema-bottle-art { will-change: transform, opacity; }
+#flavours button.pulse-cinema-bottle:hover .pulse-bottle-tilt,
+#flavours button.pulse-cinema-bottle:focus-visible .pulse-bottle-tilt { will-change: transform; }
+#flavours .pulse-ecg-seg.is-active { filter: none; }
+#flavours .pulse-cinema-info,
+#flavours .pulse-cinema-info-description,
+#flavours .pulse-cinema-info-divider,
+#flavours .pulse-cinema-info-macros { transition: none; }
+.pulse-bag { backdrop-filter: none; background: rgb(255 255 255 / 16%); }
+
+/* The bottle itself becomes Add to cart on hover/focus. A glass cart
+   with a plus appears in the centre of the bottle, over the label.
+   No pill, box, outline or background is drawn around it. */
+#flavours button.pulse-cinema-bottle .bottle-image {
+  transition: filter .24s ease, scale .38s cubic-bezier(.22,1,.36,1), translate .38s cubic-bezier(.22,1,.36,1);
+}
+#flavours button.pulse-cinema-bottle:hover .bottle-image,
+#flavours button.pulse-cinema-bottle:focus-visible .bottle-image {
+  scale: 1.035;
+  translate: 0 -7px;
+  filter: brightness(1.07) saturate(1.04) !important;
+}
+#flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  z-index: 2;
+  width: 35%;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  clip-path: none;
+  animation: none;
+  max-width: none;
+  /* Counter the bottle 25deg tilt so the cart stays upright while
+     still riding the bottle float and magnetic tilt. */
+  transform: translate(-50%, -50%) rotate(-25deg) scale(.9);
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,.42)) drop-shadow(0 0 12px color-mix(in oklch, var(--flavor-accent) 38%, transparent));
+  transition: opacity .26s ease, transform .38s cubic-bezier(.22,1,.36,1);
+}
+#flavours button.pulse-cinema-bottle:hover .pulse-bottle-cart-icon,
+#flavours button.pulse-cinema-bottle:focus-visible .pulse-bottle-cart-icon {
+  opacity: .97;
+  transform: translate(-50%, -50%) rotate(-25deg) scale(1);
+}
+@media (max-width: 767px) {
+  #flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon { width: 35%; }
+}
+@media (hover: none) and (pointer: coarse) {
+  #flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon {
+    opacity: .92;
+    transform: translate(-50%, -50%) rotate(-25deg) scale(.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours button.pulse-cinema-bottle .bottle-image { transition: filter .01s linear; }
+  #flavours button.pulse-cinema-bottle:hover .bottle-image,
+  #flavours button.pulse-cinema-bottle:focus-visible .bottle-image { scale: 1; translate: none; }
+  #flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon {
+    transform: translate(-50%, -50%) rotate(-25deg);
+    transition: opacity .01s linear;
+  }
+}
+/* Header cart: same glass cart shape, cream and flattened so it
+   stays readable at small size on the dark header. */
+.pulse-bag .pulse-cart-icon {
+  display: block;
+  width: 27px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.45));
+}
+.pulse-bag span { z-index: 1; }
+
+/* Adaptive lite tier (low-end devices, measured or deviceMemory<=4):
+   same composition/colours, fewer animated layers. Piece float was the
+   idle cost (no-float probe: perfect 16.7ms frames); grain/aura are
+   full-screen layers; extra hover layers repaint. */
+#flavours.is-lite .pulse-cinema-grain,
+#flavours.is-lite .pulse-cinema-aura-layer,
+#flavours.is-lite .pulse-cinema-bottle-light { display: none !important; }
+#flavours.is-lite .pulse-ingredient-float { animation: none !important; }
+#flavours.is-lite button.pulse-cinema-bottle:hover .bottle-image,
+#flavours.is-lite button.pulse-cinema-bottle:focus-visible .bottle-image { scale: 1.015; translate: 0 -3px; }
+#flavours.is-lite button.pulse-cinema-bottle .pulse-bottle-cart-icon { filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)) drop-shadow(0 0 10px color-mix(in oklch, var(--flavor-accent) 36%, transparent)); transition: opacity .18s ease; transform: translate(-50%, -50%) rotate(-25deg); }
+#flavours.is-lite button.pulse-cinema-bottle:hover .pulse-bottle-cart-icon,
+#flavours.is-lite button.pulse-cinema-bottle:focus-visible .pulse-bottle-cart-icon { transform: translate(-50%, -50%) rotate(-25deg); }
+#flavours.is-lite .pulse-bottle-sheen { display: none !important; }
+
+/* WHY PULSE page (why-v1): his copy only, Chewy display + DM Sans body, no video */
+.why { background:#0d0b09; color:#fffaf2; font-family:"DM Sans",ui-sans-serif,system-ui,sans-serif; overflow-x:clip; }
+.why section { position:relative; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:12svh 6vw; overflow:hidden; }
+.why h1,.why h2,.why h3 { font-family:"Chewy","Lilita One",Impact,sans-serif; font-weight:400; margin:0; }
+.why-reveal > * { opacity:0; transform:translateY(36px); transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1); }
+.why-reveal.is-in > * { opacity:1; transform:none; }
+.why-hero h1 { font-size:clamp(4.2rem,13vw,12rem); line-height:.95; letter-spacing:.01em; }
+.why-hero p { font-size:clamp(1.15rem,2.6vw,1.8rem); margin:2rem 0 0; color:#e8ddcb; }
+.why-pulse-line { width:min(720px,86vw); height:70px; margin-top:9svh; fill:none; stroke:#e6ce9f; stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
+.why-pulse-line path { stroke-dasharray:900; stroke-dashoffset:900; transition:stroke-dashoffset 2.2s ease .3s; }
+.why-hero.is-in .why-pulse-line path { stroke-dashoffset:0; }
+.why-problem { background:linear-gradient(180deg,#141311,#1c1a17 55%,#241a10); }
+.why-problem h2 { font-size:clamp(2.6rem,7.5vw,6.5rem); line-height:1.08; max-width:1100px; }
+.why-problem h2 span { opacity:.14; transition:opacity .7s ease; }
+.why-problem.is-in h2 span { opacity:1; }
+.why-problem .why-dull { color:#8d8578; }
+.why-intro { background:radial-gradient(70% 60% at 50% 55%,#4a0f18 0%,#1c070b 70%); }
+.why-intro-splash,.why-flavour-splash { position:absolute; inset:-6% 0; width:100%; height:112%; object-fit:cover; opacity:.5; pointer-events:none; }
+.why-introducing { position:relative; letter-spacing:.55em; text-indent:.55em; font-weight:700; font-size:clamp(.85rem,2vw,1.1rem); margin:0 0 1.2rem; }
+.why-intro-logo { position:relative; width:min(440px,78vw); height:auto; }
+.why-intro-bottle { position:relative; --why-rot:18deg; height:min(58svh,560px); width:auto; margin-top:2svh; transform:rotate(18deg); }
+.why-flavours-head { min-height:82svh; background:#120d08; }
+.why-flavours-head h2 { font-size:clamp(3rem,9vw,8rem); line-height:1; max-width:1000px; }
+.why-flavours-head p { margin:2.4rem 0 0; letter-spacing:.18em; font-weight:700; font-size:clamp(.8rem,1.8vw,1rem); color:#e8ddcb; }
+.why-flavour h3 { position:relative; z-index:2; font-size:clamp(2.8rem,8.5vw,7.5rem); line-height:.98; max-width:1050px; }
+.why-flavour-bottle { position:relative; z-index:2; --why-rot:25deg; height:min(56svh,540px); width:auto; margin-top:1svh; transform:rotate(25deg); }
+.why-macros { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:1rem 2.6rem; justify-content:center; margin-top:3svh; letter-spacing:.16em; font-size:.78rem; }
+.why-macros strong { font-size:1.5rem; letter-spacing:0; margin-right:.35rem; }
+.why-flavour-matcha { background:radial-gradient(75% 65% at 50% 50%,#274d12 0%,#0d1c06 72%); }
+.why-flavour-matcha h3,.why-flavour-matcha .why-macros strong { color:var(--matcha-accent); }
+.why-flavour-pomegranate { background:radial-gradient(75% 65% at 50% 50%,#4a2a12 0%,#1d1007 72%); }
+.why-flavour-pomegranate h3,.why-flavour-pomegranate .why-macros strong { color:var(--ruby-accent); }
+.why-flavour-blood-orange { background:radial-gradient(75% 65% at 50% 50%,#571222 0%,#20060d 72%); }
+.why-flavour-blood-orange h3,.why-flavour-blood-orange .why-macros strong { color:oklch(0.78 0.19 12); }
+.why-flavour-vanilla { background:radial-gradient(75% 65% at 50% 50%,#5a3d14 0%,#211304 72%); }
+.why-flavour-vanilla h3,.why-flavour-vanilla .why-macros strong { color:#E6CE9F; }
+.why-close { background:#0d0b09; }
+.why-essential { letter-spacing:.5em; text-indent:.5em; font-weight:700; margin:0; color:#e8ddcb; }
+.why-numbers { display:flex; flex-wrap:wrap; gap:1rem 4rem; justify-content:center; font-family:"Chewy","Lilita One",Impact,sans-serif; font-size:clamp(3.4rem,10vw,8.5rem); line-height:1; margin:5svh 0 6svh; color:#e6ce9f; }
+.why-close h2 { font-size:clamp(2.2rem,6vw,5rem); line-height:1.08; max-width:1000px; }
+.why-shop { margin-top:6svh; color:#0d0b09; background:#e6ce9f; font-weight:800; letter-spacing:.3em; text-indent:.3em; padding:1rem 2.6rem; border-radius:999px; text-decoration:none; }
+.why.is-lite .why-reveal > * { transition:opacity .5s ease; transform:none; }
+.why.is-lite .why-problem h2 span { transition:none; }
+@media (max-width:640px){ .why section{padding:10svh 5vw} .why-macros{gap:.7rem 1.4rem} .why-intro-bottle,.why-flavour-bottle{height:48svh} }
+@media (prefers-reduced-motion:reduce){ .why-reveal>*{opacity:1;transform:none;transition:none} .why-problem h2 span{opacity:1} .why-pulse-line path{stroke-dashoffset:0;transition:none} }
+/* why-v1 fit: each moment inside one viewport */
+.why section{padding:7svh 6vw}
+.why-intro-logo{width:min(360px,72vw)}
+.why-intro-bottle{height:min(44svh,460px)}
+.why-flavours-head{min-height:78svh}
+.why-flavour h3{font-size:clamp(2.6rem,7vw,6.2rem)}
+.why-flavour-bottle{height:min(46svh,470px)}
+.why-macros{margin-top:2svh;text-shadow:0 2px 16px rgb(0 0 0/.65)}
+.why-flavour-splash,.why-intro-splash{opacity:.42}
+@media (max-width:640px){.why-intro-bottle,.why-flavour-bottle{height:40svh}}
+
+/* WHY PULSE v2: Bricolage headings, scrubbed reveals, pinned flavour film.
+   Transform and opacity only. Lite and small screens stack the flavours. */
+.why-v2 h1,.why-v2 h2,.why-v2 h3,.why-v2 .why-numbers{
+  font-family:"Bricolage Grotesque","DM Sans",ui-sans-serif,system-ui,sans-serif;
+  font-weight:800;letter-spacing:-.02em;
+}
+.why-v2 .why-reveal>*{opacity:1;transform:none;transition:none}
+.why-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.why-mask-inner{display:inline-block;transform:translateY(112%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.why-v2 .is-in .why-mask-inner{transform:translateY(0)}
+.why-v2 .why-hero h1{font-size:clamp(4rem,13.5vw,12.5rem);line-height:.92}
+.why-hero-line{opacity:0;transform:translateY(24px);transition:opacity .9s ease .55s,transform .9s cubic-bezier(.16,1,.3,1) .55s}
+.why-v2 .why-hero.is-in .why-hero-line{opacity:1;transform:none}
+.why-v2 .why-pulse-line path{transition:none;stroke-dashoffset:900}
+.why-v2 .why-problem{background:#171614}
+.why-problem-warm{position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:radial-gradient(75% 65% at 50% 55%,#4a2c10 0%,#241708 55%,#171614 100%)}
+.why-v2 .why-problem h2{position:relative;font-size:clamp(2.5rem,7.2vw,6.2rem);line-height:1.04}
+.why-v2 .why-word{display:inline-block;opacity:.13;will-change:opacity,transform;margin-right:.24em}
+.why-v2 .why-word:last-child{margin-right:0}
+.why-v2 .why-intro-logo{width:min(420px,76vw);will-change:transform}
+.why-v2 .why-intro-bottle{height:min(50svh,520px);will-change:transform}
+.why-v2 .why-intro-splash{will-change:transform}
+.why-v2 .why-flavours-head h2{font-size:clamp(2.9rem,9vw,8rem);line-height:.96}
+.why-v2 .why-flavours-head p{opacity:0;transform:translateY(20px);transition:opacity .8s ease .35s,transform .8s cubic-bezier(.16,1,.3,1) .35s}
+.why-v2 .why-flavours-head.is-in p{opacity:1;transform:none}
+
+/* Pinned flavour film */
+.why-pin{position:relative;height:430svh}
+.why-pin-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.why-v2 .why-layer{position:absolute;inset:0;min-height:0;padding:9svh 6vw 7svh;opacity:0;visibility:hidden}
+.why-v2 .why-layer:first-child{opacity:1;visibility:visible}
+.why-layer-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;pointer-events:none;will-change:transform}
+.why-v2 .why-layer-head{position:relative;z-index:2;font-size:clamp(2.7rem,8vw,7rem);line-height:.95;max-width:1100px;will-change:transform;text-shadow:0 3px 34px rgb(0 0 0/.55)}
+.why-layer-bottle{position:relative;z-index:2;height:min(60svh,620px);width:auto;margin-top:1svh;transform:rotate(25deg);will-change:transform}
+.why-v2 .why-layer-macros{margin-top:2.5svh}
+.why-pin-progress{position:absolute;z-index:20;left:50%;bottom:1.3svh;transform:translateX(-50%);
+  width:min(420px,64vw);height:2px;background:rgb(255 250 242/.22);border-radius:2px;overflow:hidden}
+.why-pin-progress-fill{height:100%;background:#e6ce9f;transform:scaleX(0);transform-origin:left center}
+
+/* Close */
+.why-v2 .why-close .why-essential,.why-v2 .why-close .why-numbers,
+.why-v2 .why-close .why-close-line,.why-v2 .why-close .why-shop{
+  opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.why-v2 .why-close.is-in .why-essential{opacity:1;transform:none}
+.why-v2 .why-close.is-in .why-numbers{opacity:1;transform:none;transition-delay:.12s}
+.why-v2 .why-close.is-in .why-close-line{opacity:1;transform:none;transition-delay:.28s}
+.why-v2 .why-close.is-in .why-close-line+.why-close-line{transition-delay:.42s}
+.why-v2 .why-close.is-in .why-shop{opacity:1;transform:none;transition-delay:.58s}
+.why-v2 .why-numbers{font-size:clamp(3.2rem,10vw,8.5rem)}
+.why-v2 .why-close h2{font-size:clamp(2.1rem,5.6vw,4.6rem);line-height:1.02}
+
+/* Lite, reduced motion, small screens: no pin, stacked flavours, simple fades */
+.why-v2.is-lite .why-pin{height:auto}
+.why-v2.is-lite .why-pin-sticky{position:static;height:auto;overflow:visible}
+.why-v2.is-lite .why-layer{position:relative;inset:auto;min-height:94svh;opacity:1!important;visibility:visible!important}
+.why-v2.is-lite .why-pin-progress{display:none}
+.why-v2.is-lite .why-word{opacity:1!important;transform:none!important}
+.why-v2.is-lite .why-problem-warm{opacity:.55}
+.why-v2.is-lite .why-mask-inner{transform:none;transition:none}
+.why-v2.is-lite .why-hero-line,.why-v2.is-lite .why-flavours-head p,
+.why-v2.is-lite .why-close .why-essential,.why-v2.is-lite .why-close .why-numbers,
+.why-v2.is-lite .why-close .why-close-line,.why-v2.is-lite .why-close .why-shop{
+  opacity:1;transform:none;transition:opacity .5s ease}
+.why-v2.is-lite .why-pulse-line path{stroke-dashoffset:0}
+.why-v2.is-lite .why-layer-bottle{height:min(50svh,520px)}
+@media (max-width:760px){
+  .why-layer-bottle{height:48svh}
+  .why-v2 .why-layer{padding:11svh 5vw 8svh}
+  .why-v2 .why-intro-bottle{height:44svh}
+}
+@media (prefers-reduced-motion:reduce){
+  .why-v2 .why-mask-inner{transform:none;transition:none}
+  .why-v2 .why-word{opacity:1;transform:none}
+  .why-v2 .why-hero-line,.why-v2 .why-flavours-head p,
+  .why-v2 .why-close .why-essential,.why-v2 .why-close .why-numbers,
+  .why-v2 .why-close .why-close-line,.why-v2 .why-close .why-shop{opacity:1;transform:none;transition:none}
+}
+
+/* WHY PULSE v3: vertical pulse spine storyboard, heartbeat flavour flips.
+   Transform and opacity only. Colour fields behind each flavour. */
+.why-v3{position:relative;background:#0b0908}
+.why-v3 h1,.why-v3 h2,.why-v3 h3{
+  font-family:"Bricolage Grotesque","DM Sans",ui-sans-serif,system-ui,sans-serif;
+  font-weight:800;letter-spacing:-.02em}
+.why-v3 section{padding:10svh 6vw}
+.why-v3 .why-reveal>*{opacity:1;transform:none;transition:none}
+.why-v3 .is-in .why-mask-inner{transform:translateY(0)}
+
+/* Centre spine, one segment per section, pulse fill scrubbed in JS */
+.why3-spine{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;
+  background:rgb(255 250 242/.14);z-index:1;pointer-events:none}
+.why3-spine-fill{position:absolute;inset:0;background:#e6ce9f;transform:scaleY(0);
+  transform-origin:top center;box-shadow:0 0 14px rgb(230 206 159/.65)}
+.why3-spine-dot{position:absolute;left:50%;top:0;width:11px;height:11px;border-radius:50%;
+  background:#fffaf2;box-shadow:0 0 18px 5px rgb(230 206 159/.75);opacity:0;margin-top:-5px}
+.why3-hero .why3-spine{top:60svh}
+
+/* Hero: only WHY PULSE? */
+.why3-hero{min-height:100svh;background:radial-gradient(72% 58% at 50% 46%,#211a12 0%,#0b0908 72%)}
+.why3-hero h1{position:relative;z-index:2;font-size:clamp(4rem,13.5vw,12.5rem);line-height:.92;
+  text-shadow:0 0 34px #0b0908}
+
+/* Story beats */
+.why3-story{min-height:112svh;background:#0d0b09}
+.why3-story:nth-of-type(3){background:linear-gradient(180deg,#0d0b09,#161310 55%,#0d0b09)}
+.why3-story h2{position:relative;z-index:2;font-size:clamp(2.4rem,6.4vw,5.6rem);line-height:1.06;
+  max-width:1020px;text-shadow:0 0 30px #0d0b09,0 2px 18px rgb(0 0 0/.8)}
+.why3-word{display:inline-block;opacity:.12;margin-right:.24em;will-change:opacity,transform}
+.why3-word:last-child{margin-right:0}
+
+.why3-explore{min-height:100svh;background:radial-gradient(70% 56% at 50% 50%,#241a0e 0%,#0b0908 74%)}
+.why3-explore h2{position:relative;z-index:2;font-size:clamp(3.4rem,11vw,10rem);line-height:.94;
+  color:#e6ce9f;text-shadow:0 0 34px #0b0908}
+
+/* Pinned flavour beats */
+.why3-pin{position:relative;height:470svh}
+.why3-sticky{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1200px;
+  --why3-accent:#a8d95e;background:#0b0908}
+.why-v3 .why3-layer{position:absolute;inset:0;min-height:0;padding:0;opacity:0;visibility:hidden}
+.why-v3 .why3-layer:first-child{opacity:1;visibility:visible}
+.why3-bg{position:absolute;inset:-4% 0;will-change:transform;pointer-events:none}
+.why3-bg-img{width:100%;height:108%;object-fit:cover}
+.why3-flavour-matcha .why3-bg{background:
+  radial-gradient(58% 46% at 50% 52%,rgb(122 176 62/.5) 0%,transparent 70%),
+  radial-gradient(90% 70% at 18% 8%,rgb(70 110 34/.55) 0%,transparent 60%),
+  radial-gradient(90% 70% at 84% 94%,rgb(52 88 26/.5) 0%,transparent 62%),
+  linear-gradient(165deg,#1d360d 0%,#0e1d06 58%,#081204 100%)}
+.why3-flavour-pomegranate .why3-bg{background:
+  radial-gradient(58% 46% at 50% 52%,rgb(176 116 58/.48) 0%,transparent 70%),
+  radial-gradient(90% 70% at 16% 10%,rgb(112 66 30/.55) 0%,transparent 60%),
+  radial-gradient(90% 70% at 86% 92%,rgb(84 46 20/.5) 0%,transparent 62%),
+  linear-gradient(165deg,#2e1a09 0%,#1a0f05 58%,#0f0803 100%)}
+.why3-flavour-blood-orange .why3-bg{background:
+  radial-gradient(58% 46% at 50% 52%,rgb(196 52 82/.46) 0%,transparent 70%),
+  radial-gradient(90% 70% at 18% 8%,rgb(120 30 52/.55) 0%,transparent 60%),
+  radial-gradient(90% 70% at 84% 94%,rgb(92 22 40/.5) 0%,transparent 62%),
+  linear-gradient(165deg,#360d18 0%,#20060d 58%,#120308 100%)}
+.why3-flavour-vanilla .why3-bg{background:
+  radial-gradient(58% 46% at 50% 52%,rgb(214 178 112/.44) 0%,transparent 70%),
+  radial-gradient(90% 70% at 16% 10%,rgb(140 104 52/.5) 0%,transparent 60%),
+  radial-gradient(90% 70% at 86% 92%,rgb(104 74 34/.48) 0%,transparent 62%),
+  linear-gradient(165deg,#33200c 0%,#211304 58%,#140b02 100%)}
+.why3-wash{position:absolute;left:0;right:0;top:0;height:52%;opacity:0;pointer-events:none;
+  will-change:transform,opacity}
+.why3-flavour-matcha .why3-wash{background:linear-gradient(180deg,transparent,rgb(168 217 94/.34) 62%,transparent)}
+.why3-flavour-pomegranate .why3-wash{background:linear-gradient(180deg,transparent,rgb(221 161 94/.34) 62%,transparent)}
+.why3-flavour-blood-orange .why3-wash{background:linear-gradient(180deg,transparent,rgb(255 92 122/.34) 62%,transparent)}
+.why3-flavour-vanilla .why3-wash{background:linear-gradient(180deg,transparent,rgb(230 206 159/.34) 62%,transparent)}
+
+.why3-pin-spine{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;z-index:3;
+  background:#fffaf2;opacity:.5;box-shadow:0 0 18px 2px var(--why3-accent);pointer-events:none}
+.why3-beat{position:absolute;left:50%;top:0;z-index:7;width:15px;height:15px;margin:-7px 0 0 0;
+  border-radius:50%;background:#fffaf2;opacity:.55;pointer-events:none;will-change:transform,opacity;
+  box-shadow:0 0 22px 7px var(--why3-accent)}
+
+.why3-bottle-float{position:absolute;inset:0;z-index:5;display:flex;align-items:center;
+  justify-content:center;pointer-events:none;animation:why3-float 7.6s ease-in-out infinite}
+@keyframes why3-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.why3-bottle{height:min(70svh,700px);width:auto;transform:rotate(16deg);will-change:transform;
+  filter:none}
+.why3-head{position:absolute;top:50%;z-index:4;width:min(36vw,520px);margin:0;
+  font-size:clamp(2.6rem,5.6vw,5.4rem);line-height:.98;will-change:transform,opacity;
+  text-shadow:0 3px 30px rgb(0 0 0/.6)}
+.why3-head.is-left{left:5vw;text-align:left}
+.why3-head.is-right{right:5vw;text-align:right}
+.why3-head-word{display:block}
+.why3-letter{display:inline-block;will-change:transform,opacity}
+.why3-flavour-matcha .why3-head{color:#a8d95e}
+.why3-flavour-pomegranate .why3-head{color:#dda15e}
+.why3-flavour-blood-orange .why3-head{color:#ff8296}
+.why3-flavour-vanilla .why3-head{color:#E6CE9F}
+
+/* Packed with beats */
+.why3-packed{min-height:0;background:linear-gradient(180deg,#0b0908,#171208 60%,#0b0908);
+  padding:18svh 6vw 16svh}
+.why3-packed h2{position:relative;z-index:2;font-size:clamp(2.6rem,7vw,6rem);line-height:1.04;
+  text-shadow:0 0 30px #0d0b09}
+.why3-beat-line{position:relative;z-index:2;margin:34svh 0 0;font-weight:800;letter-spacing:.22em;
+  font-size:clamp(1rem,2.4vw,1.5rem);color:#e8ddcb;text-shadow:0 0 26px #0d0b09;
+  opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.why3-beat-line strong{display:block;font-family:"Bricolage Grotesque","DM Sans",sans-serif;
+  font-size:clamp(4.4rem,12vw,10rem);line-height:.95;letter-spacing:-.02em;color:#e6ce9f;margin-bottom:1rem}
+.why3-beat-line.is-in{opacity:1;transform:none}
+.why3-beat-last{font-family:"Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.01em;
+  font-size:clamp(2.2rem,5.6vw,4.8rem);line-height:1.06;max-width:900px;color:#fffaf2}
+.why3-shop{position:relative;z-index:2;margin-top:30svh;opacity:0;transform:translateY(30px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.why3-shop.is-in{opacity:1;transform:none}
+
+/* Stacked (reduced motion, small screens): story stays, flavours stack */
+.why-v3.is-stacked .why3-pin{height:auto}
+.why-v3.is-stacked .why3-sticky{position:static;height:auto;overflow:visible}
+.why-v3.is-stacked .why3-layer{position:relative;inset:auto;min-height:96svh;opacity:1!important;
+  visibility:visible!important;display:flex;align-items:center;justify-content:center}
+.why-v3.is-stacked .why3-beat{display:none}
+.why-v3.is-stacked .why3-pin-spine{display:none}
+.why-v3.is-stacked .why3-bottle-float{position:relative;inset:auto;animation:none}
+.why-v3.is-stacked .why3-bottle{height:min(52svh,540px)}
+.why-v3.is-stacked .why3-head{top:9svh;left:0;right:0;width:auto;text-align:center;transform:none!important;opacity:1!important}
+.why-v3.is-stacked .why3-letter{transform:none!important;opacity:1!important}
+.why-v3.is-lite .why-mask-inner{transform:none;transition:none}
+.why-v3.is-lite .why3-beat-line,.why-v3.is-lite .why3-shop{transition:opacity .5s ease}
+@media (max-width:760px){
+  .why3-head{top:10svh;left:0!important;right:0!important;width:auto;text-align:center!important;
+    font-size:clamp(2.4rem,11vw,4rem)}
+  .why3-bottle{height:56svh;margin-top:14svh}
+  .why3-story h2{font-size:clamp(2.1rem,9vw,3.4rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  .why-v3 .why-mask-inner{transform:none;transition:none}
+  .why3-bottle-float{animation:none}
+  .why3-beat-line,.why3-shop{transition:none}
+}
+
+.why3-hero .why-mask-inner{animation:why3-rise 1.05s cubic-bezier(.16,1,.3,1) both}
+@keyframes why3-rise{from{transform:translateY(112%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.why3-hero .why-mask-inner{animation:none}}
+.why3-hero .why-mask:nth-child(2) .why-mask-inner{animation-delay:.05s}
+.why3-hero .why-mask:nth-child(3) .why-mask-inner{animation-delay:.1s}
+.why3-hero .why-mask:nth-child(4) .why-mask-inner{animation-delay:.15s}
+.why3-hero .why-mask:nth-child(5) .why-mask-inner{animation-delay:.2s}
+.why3-hero .why-mask:nth-child(6) .why-mask-inner{animation-delay:.25s}
+.why3-hero .why-mask:nth-child(7) .why-mask-inner{animation-delay:.3s}
+.why3-hero .why-mask:nth-child(8) .why-mask-inner{animation-delay:.35s}
+.why3-hero .why-mask:nth-child(9) .why-mask-inner{animation-delay:.4s}
+.why3-hero .why-mask:nth-child(10) .why-mask-inner{animation-delay:.45s}
+.why3-beat{z-index:30}
+.why3-head{width:min(38vw,560px);font-size:clamp(2.4rem,4.6vw,4.6rem)}
+.why3-pin-spine{z-index:20;opacity:.38}
+
+/* Flavour backgrounds with dark vignette for headline contrast */
+.why3-vignette{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgb(5 3 2/.62) 0%,transparent 34%,transparent 66%,rgb(5 3 2/.62) 100%),
+    radial-gradient(78% 68% at 50% 50%,transparent 42%,rgb(5 3 2/.55) 100%),
+    linear-gradient(180deg,rgb(5 3 2/.42) 0%,transparent 26%,transparent 74%,rgb(5 3 2/.5) 100%)}
+.why3-flavour-vanilla .why3-vignette{background:
+    linear-gradient(90deg,rgb(24 14 4/.72) 0%,transparent 36%,transparent 64%,rgb(24 14 4/.72) 100%),
+    radial-gradient(78% 68% at 50% 50%,transparent 38%,rgb(24 14 4/.62) 100%),
+    linear-gradient(180deg,rgb(24 14 4/.5) 0%,transparent 26%,transparent 74%,rgb(24 14 4/.58) 100%)}
+.why3-head{text-shadow:0 2px 14px rgb(0 0 0/.75),0 4px 38px rgb(0 0 0/.65)}
+.why3-flavour-vanilla .why3-head{color:#9a6b2f;text-shadow:0 1px 10px rgb(255 246 225/.65),0 3px 30px rgb(90 55 10/.45)}
+@media (max-width:760px){
+  .why3-head{width:auto;font-size:clamp(2.2rem,10.5vw,3.6rem)}
+  .why3-head-word{white-space:nowrap}
+}
+
+/* WHY PULSE v4 polish: Instrument Sans story text, ECG waveform spine,
+   quiet explore prompt, ending pulse exit. Overrides v3 spine rules. */
+.why-v3 .why3-words,.why-v3 .why3-explore-text,.why-v3 .why3-beat-last{
+  font-family:"Instrument Sans","DM Sans",ui-sans-serif,system-ui,sans-serif;
+  font-weight:500;letter-spacing:-.03em}
+.why-v3 .why3-story h2{font-size:clamp(2.55rem,6.6vw,5.8rem);line-height:1.08}
+.why-v3 .why3-packed h2{font-size:clamp(2.7rem,7.2vw,6.2rem);line-height:1.06}
+.why-v3 .why3-beat-last{font-size:clamp(2.3rem,5.8vw,5rem);line-height:1.1}
+
+.why3-spine{width:120px;margin-left:-60px;background:none}
+.why3-ecg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.why3-ecg path{fill:none;stroke-linejoin:round;stroke-linecap:round;
+  vector-effect:non-scaling-stroke}
+.why3-ecg-base{stroke:rgb(255 250 242/.16);stroke-width:2}
+.why3-ecg-fill{stroke:#e6ce9f;stroke-width:2.5;
+  filter:drop-shadow(0 0 6px rgb(230 206 159/.65))}
+.why3-spine-dot{left:50%}
+.why3-pin-spine{width:120px;margin-left:-60px;background:none;box-shadow:none;opacity:1}
+.why3-ecg-pin .why3-ecg-base{stroke:rgb(255 250 242/.22)}
+.why3-ecg-pin .why3-ecg-fill{stroke:var(--why3-accent);
+  filter:drop-shadow(0 0 7px var(--why3-accent))}
+
+.why3-explore-inner{position:relative;z-index:2;display:flex;flex-direction:column;
+  align-items:center;gap:4.5svh;will-change:opacity}
+.why-v3 .why3-explore-text{font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.15;
+  color:#e8ddcb;text-shadow:0 0 30px #0b0908}
+.why3-explore-arrow{width:34px;height:51px;color:#e6ce9f;
+  filter:drop-shadow(0 0 10px rgb(230 206 159/.55));
+  animation:why3-arrow-bob 2.2s ease-in-out infinite}
+@keyframes why3-arrow-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+
+.why3-exit{min-height:105svh;background:linear-gradient(180deg,#0b0908,#050403);
+  padding:0}
+.why-v3.is-lite .why3-explore-arrow{animation:none}
+@media (prefers-reduced-motion:reduce){.why3-explore-arrow{animation:none}}
+@media (max-width:760px){
+  .why3-spine,.why3-pin-spine{width:84px;margin-left:-42px}
+  .why-v3 .why3-story h2{font-size:clamp(2.2rem,9.4vw,3.6rem)}
+}
+
+/* WHY PULSE v5: calmer pulse, cold load colour fields, final shop screen */
+.why-v3 .why3-layer{background:#0b0908}
+.why-v3 .why3-flavour-matcha{background:#102006}
+.why-v3 .why3-flavour-pomegranate{background:#1d1005}
+.why-v3 .why3-flavour-blood-orange{background:#220710}
+.why-v3 .why3-flavour-vanilla{background:#241605}
+.why3-exit{position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:115svh}
+.why3-final{position:relative;z-index:2;display:flex;flex-direction:column;
+  align-items:center;gap:3.2svh;padding:12svh 6vw;text-align:center}
+.why3-final-shop{font-family:"Instrument Sans","DM Sans",ui-sans-serif,system-ui,sans-serif;
+  font-weight:500;letter-spacing:-.02em;font-size:clamp(1.35rem,3vw,2rem);
+  color:#0d0b09;background:#e6ce9f;text-decoration:none;
+  padding:.8rem 2rem;border-radius:999px;
+  box-shadow:0 0 34px rgb(230 206 159/.28);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease}
+.why3-final-shop:hover{transform:translateY(-2px);
+  box-shadow:0 0 46px rgb(230 206 159/.42)}
+.why3-final-top{font-family:"Instrument Sans","DM Sans",ui-sans-serif,system-ui,sans-serif;
+  font-size:1rem;color:#cbbfa8;background:none;border:0;cursor:pointer;
+  text-decoration:underline;text-underline-offset:5px;padding:.4rem .8rem}
+.why3-final-top:hover{color:#fffaf2}
+@media (prefers-reduced-motion:reduce){.why3-final-shop{transition:none}}
+
+/* WHY PULSE v6: quieter line, pulse ends at the shop button */
+.why3-ecg-base{stroke:rgb(255 250 242/.07)}
+.why3-ecg-fill{stroke:rgb(230 206 159/.38);stroke-width:2;
+  filter:drop-shadow(0 0 4px rgb(230 206 159/.28))}
+.why3-spine-dot{background:rgb(255 250 242/.85);
+  box-shadow:0 0 12px 3px rgb(230 206 159/.4)}
+.why3-ecg-pin .why3-ecg-base{stroke:rgb(255 250 242/.1)}
+.why3-ecg-pin .why3-ecg-fill{stroke-opacity:.45;
+  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--why3-accent) 35%,transparent))}
+.why3-beat{box-shadow:0 0 14px 4px color-mix(in srgb,var(--why3-accent) 45%,transparent)}
+.why3-exit .why3-spine{bottom:auto;height:calc(50% - 3svh)}
+
+/* Cart round: smaller glass hover cart, crisp header cart, side panel. */
+#flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon {
+  width: 23%;
+  opacity: 0;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.34)) drop-shadow(0 0 10px color-mix(in oklch, var(--flavor-accent) 30%, transparent));
+}
+#flavours button.pulse-cinema-bottle:hover .pulse-bottle-cart-icon,
+#flavours button.pulse-cinema-bottle:focus-visible .pulse-bottle-cart-icon { opacity: .96; }
+@media (max-width: 767px) {
+  #flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon { width: 26%; }
+}
+@media (hover: none) and (pointer: coarse) {
+  #flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon { opacity: .9; }
+}
+#flavours.is-lite button.pulse-cinema-bottle .pulse-bottle-cart-icon {
+  filter: drop-shadow(0 5px 9px rgba(0,0,0,.32));
+}
+
+.pulse-bag {
+  width: auto;
+  min-width: 92px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 999px;
+  color: inherit;
+  background: linear-gradient(135deg, rgb(255 255 255 / 20%), rgb(255 255 255 / 8%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), 0 10px 28px rgb(0 0 0 / 18%);
+  cursor: pointer;
+  font: inherit;
+  transition: transform .25s cubic-bezier(.22,1,.36,1), background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.pulse-bag:hover {
+  transform: translateY(-1px);
+  border-color: rgb(255 255 255 / 58%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 13%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 36%), 0 14px 34px rgb(0 0 0 / 24%);
+}
+.pulse-bag:active { transform: translateY(0) scale(.98); }
+.pulse-bag:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.pulse-bag .pulse-cart-icon {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  filter: none;
+}
+.pulse-cart-label {
+  position: static;
+  display: block;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  color: inherit;
+  background: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.pulse-bag .pulse-cart-count {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  z-index: 1;
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0 5px;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 999px;
+  color: #1d1712;
+  background: #fff8ef;
+  box-shadow: 0 5px 14px rgb(0 0 0 / 24%);
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .pulse-bag { min-width: 82px; height: 40px; padding-inline: 12px; }
+  .pulse-bag .pulse-cart-icon { width: 21px; height: 21px; }
+}
+
+.pulse-cart-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear .48s;
+}
+.pulse-cart-layer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.pulse-cart-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgb(5 4 3 / 58%);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity .38s ease;
+}
+.pulse-cart-layer.is-open .pulse-cart-backdrop { opacity: 1; }
+.pulse-cart-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(430px, 100vw);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: #fffaf2;
+  background:
+    radial-gradient(circle at 85% 0%, rgb(230 206 159 / 14%), transparent 34%),
+    linear-gradient(160deg, rgb(34 29 24 / 97%), rgb(13 11 9 / 98%));
+  border-left: 1px solid rgb(255 250 242 / 14%);
+  box-shadow: -28px 0 70px rgb(0 0 0 / 42%);
+  transform: translateX(102%);
+  transition: transform .48s cubic-bezier(.22,1,.36,1);
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+.pulse-cart-layer.is-open .pulse-cart-panel { transform: translateX(0); }
+.pulse-cart-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 26px 20px;
+  border-bottom: 1px solid rgb(255 250 242 / 11%);
+}
+.pulse-cart-panel-head p {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+.pulse-cart-panel-head span {
+  display: block;
+  margin-top: 7px;
+  color: rgb(255 250 242 / 58%);
+  font-size: 13px;
+}
+.pulse-cart-close {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid rgb(255 250 242 / 16%);
+  border-radius: 50%;
+  color: #fffaf2;
+  background: rgb(255 250 242 / 7%);
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.pulse-cart-close:hover { background: rgb(255 250 242 / 14%); transform: rotate(4deg); }
+.pulse-cart-close svg { width: 19px; height: 19px; }
+.pulse-cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 26px;
+  scrollbar-width: thin;
+}
+.pulse-cart-item {
+  display: flex;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(255 250 242 / 10%);
+}
+.pulse-cart-thumb {
+  width: 82px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid rgb(255 250 242 / 10%);
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 42%, color-mix(in oklch, var(--flavor-accent) 34%, transparent), rgb(255 250 242 / 5%) 68%);
+}
+.pulse-cart-thumb img {
+  width: 92%;
+  height: 96%;
+  object-fit: contain;
+  transform: rotate(7deg);
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 32%));
+}
+.pulse-cart-item-copy { min-width: 0; flex: 1; padding-top: 4px; }
+.pulse-cart-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.pulse-cart-item h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.18;
+}
+.pulse-cart-item-top strong { font-size: 16px; white-space: nowrap; }
+.pulse-cart-item-copy > p {
+  margin: 8px 0 0;
+  color: rgb(255 250 242 / 56%);
+  font-size: 13px;
+}
+.pulse-cart-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+.pulse-cart-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgb(255 250 242 / 14%);
+  border-radius: 999px;
+  background: rgb(255 250 242 / 6%);
+}
+.pulse-cart-qty button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fffaf2;
+  background: transparent;
+  cursor: pointer;
+}
+.pulse-cart-qty button:hover:not(:disabled) { background: rgb(255 250 242 / 13%); }
+.pulse-cart-qty button:disabled { opacity: .35; cursor: default; }
+.pulse-cart-qty svg { width: 15px; height: 15px; }
+.pulse-cart-qty span { min-width: 24px; text-align: center; font-weight: 800; }
+.pulse-cart-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 4px;
+  border: 0;
+  color: rgb(255 250 242 / 62%);
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pulse-cart-remove:hover:not(:disabled) { color: #fffaf2; }
+.pulse-cart-remove svg { width: 15px; height: 15px; }
+.pulse-cart-summary {
+  padding: 22px 26px 26px;
+  border-top: 1px solid rgb(255 250 242 / 12%);
+  background: rgb(0 0 0 / 18%);
+}
+.pulse-cart-summary > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 16px;
+}
+.pulse-cart-summary > div strong { font-size: 24px; letter-spacing: -.03em; }
+.pulse-cart-summary p {
+  margin: 10px 0 0;
+  color: rgb(255 250 242 / 52%);
+  font-size: 13px;
+}
+.pulse-cart-checkout,
+.pulse-cart-shop {
+  width: 100%;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 999px;
+  color: #17120d;
+  background: #e6ce9f;
+  font: inherit;
+  font-weight: 850;
+  text-decoration: none;
+}
+.pulse-cart-checkout:disabled { opacity: .48; cursor: not-allowed; }
+.pulse-cart-continue {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: 0;
+  color: rgb(255 250 242 / 72%);
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+.pulse-cart-continue:hover { color: #fffaf2; }
+.pulse-cart-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 34px;
+  text-align: center;
+}
+.pulse-cart-empty-icon { width: 58px; height: 58px; color: rgb(255 250 242 / 72%); }
+.pulse-cart-empty h2 {
+  margin: 24px 0 0;
+  font-size: 30px;
+  letter-spacing: -.035em;
+}
+.pulse-cart-empty p {
+  max-width: 280px;
+  margin: 12px 0 0;
+  color: rgb(255 250 242 / 58%);
+  line-height: 1.55;
+}
+.pulse-cart-empty .pulse-cart-shop { width: auto; padding-inline: 28px; }
+@media (max-width: 520px) {
+  .pulse-cart-panel { width: 100vw; border-left: 0; }
+  .pulse-cart-panel-head { padding: 22px 20px 18px; }
+  .pulse-cart-items { padding-inline: 20px; }
+  .pulse-cart-summary { padding: 20px; }
+  .pulse-cart-thumb { width: 72px; height: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-cart-layer,
+  .pulse-cart-backdrop,
+  .pulse-cart-panel,
+  .pulse-bag,
+  .pulse-cart-close { transition: none; }
+}
+
+/* Cart round visual fixes from screenshot check. */
+.pulse-bag .pulse-cart-label {
+  position: static;
+  display: block;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  color: inherit;
+  background: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon { width: 26%; }
+@media (max-width: 767px) {
+  #flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon { width: 28%; }
+}
+.pulse-cart-panel {
+  background:
+    radial-gradient(circle at 85% 0%, rgb(230 206 159 / 13%), transparent 34%),
+    linear-gradient(160deg, #241d17, #100d0a);
+}
+
+/* Custom cart mark: one filled silhouette, glass on bottle, subtle in header. */
+#flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon { width: 27%; filter: drop-shadow(0 8px 14px rgba(0,0,0,.38)) drop-shadow(0 0 12px color-mix(in oklch, var(--flavor-accent) 28%, transparent)); }
+@media (max-width: 767px) { #flavours button.pulse-cinema-bottle .pulse-bottle-cart-icon { width: 26%; } }
+.pulse-bag {
+  width: 30px; min-width: 30px; height: 30px; padding: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  backdrop-filter: none; color: inherit; opacity: .92;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.22,1,.36,1);
+}
+.pulse-bag:hover { opacity: 1; transform: translateY(-1px); border: 0; background: none; box-shadow: none; }
+.pulse-bag:active { transform: scale(.96); }
+.pulse-bag .pulse-cart-icon { width: 23px; height: 20px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+.pulse-bag .pulse-cart-count {
+  top: -3px; right: -7px; min-width: 15px; height: 15px; padding: 0 4px;
+  border: 0; font-size: 9px; box-shadow: 0 3px 8px rgb(0 0 0 / 28%);
+}
+@media (max-width: 640px) {
+  .pulse-bag { width: 28px; min-width: 28px; height: 28px; padding: 0; }
+  .pulse-bag .pulse-cart-icon { width: 21px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .pulse-bag { transition: none; } .pulse-bag:hover { transform: none; } }
+
+/* Hover add: small frosted glass circle with a standard cart icon.
+   Header mark and side panel unchanged. */
+#flavours button.pulse-cinema-bottle .pulse-bottle-add-circle {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fffaf2;
+  background: linear-gradient(145deg, rgb(255 250 242 / 48%), rgb(255 250 242 / 28%));
+  border: 1px solid rgb(255 250 242 / 72%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), inset 0 -8px 16px rgb(0 0 0 / 12%), 0 14px 30px rgb(0 0 0 / 34%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(-50%, -50%) rotate(-25deg) scale(.88);
+  transition: opacity .26s ease, transform .38s cubic-bezier(.22,1,.36,1);
+}
+#flavours button.pulse-cinema-bottle .pulse-bottle-add-circle svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 38%));
+}
+#flavours button.pulse-cinema-bottle:hover .pulse-bottle-add-circle,
+#flavours button.pulse-cinema-bottle:focus-visible .pulse-bottle-add-circle {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-25deg) scale(1);
+}
+@media (max-width: 767px) {
+  #flavours button.pulse-cinema-bottle .pulse-bottle-add-circle { width: 52px; height: 52px; }
+  #flavours button.pulse-cinema-bottle .pulse-bottle-add-circle svg { width: 27px; height: 27px; }
+}
+@media (hover: none) and (pointer: coarse) {
+  #flavours button.pulse-cinema-bottle .pulse-bottle-add-circle {
+    opacity: .84;
+    transform: translate(-50%, -50%) rotate(-25deg) scale(.96);
+  }
+}
+#flavours.is-lite button.pulse-cinema-bottle .pulse-bottle-add-circle {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgb(24 19 14 / 42%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 10px 22px rgb(0 0 0 / 32%);
+  transition: opacity .18s ease;
+  transform: translate(-50%, -50%) rotate(-25deg);
+}
+#flavours.is-lite button.pulse-cinema-bottle:hover .pulse-bottle-add-circle,
+#flavours.is-lite button.pulse-cinema-bottle:focus-visible .pulse-bottle-add-circle {
+  transform: translate(-50%, -50%) rotate(-25deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  #flavours button.pulse-cinema-bottle .pulse-bottle-add-circle {
+    transform: translate(-50%, -50%) rotate(-25deg);
+    transition: opacity .01s linear;
+  }
+}
+
+/* WHY PULSE flavour fix: stacked flavours reveal instead of
+   staying blank. Full-mode inline opacity from the pre-lite first
+   paint is cleared in JS; these rules are the guard and the reveal. */
+.why-v3.is-stacked .why3-bg,
+.why-v3.is-stacked .why3-bottle,
+.why-v3.is-stacked .why3-head {
+  transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1);
+}
+.why-v3.is-stacked .why3-layer:not(.is-in) .why3-bg { opacity: 0; transform: scale(1.04); }
+.why-v3.is-stacked .why3-layer.is-in .why3-bg { opacity: 1 !important; transform: scale(1); }
+.why-v3.is-stacked .why3-layer:not(.is-in) .why3-bottle { opacity: 0; transform: rotate(16deg) translateY(26px); }
+.why-v3.is-stacked .why3-layer.is-in .why3-bottle { opacity: 1 !important; transform: rotate(16deg); }
+.why-v3.is-stacked .why3-layer:not(.is-in) .why3-head { opacity: 0 !important; transform: translateY(18px) !important; }
+.why-v3.is-stacked .why3-layer.is-in .why3-head { opacity: 1 !important; transform: none !important; }
+.why-v3.is-stacked .why3-vignette { opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .why-v3.is-stacked .why3-bg,
+  .why-v3.is-stacked .why3-bottle,
+  .why-v3.is-stacked .why3-head { transition: none; }
+  .why-v3.is-stacked .why3-layer .why3-bg,
+  .why-v3.is-stacked .why3-layer .why3-bottle,
+  .why-v3.is-stacked .why3-layer .why3-head { opacity: 1 !important; }
+}
+
+/* WHY PULSE spacing and lite zoom: real spaces between word spans
+   carry the word gap now, so the old span margin goes. Stacked flavour
+   layers clip the diving bottle and drop the reveal transitions,
+   the zoom is scroll scrubbed in JS instead. */
+.why3-word { margin-right: 0; }
+.why-v3 .why3-words { letter-spacing: -.015em; word-spacing: .02em; }
+.why-v3.is-stacked .why3-layer { overflow: hidden; }
+.why-v3.is-stacked .why3-bg,
+.why-v3.is-stacked .why3-bottle,
+.why-v3.is-stacked .why3-head { transition: none; }
+
+/* WHY PULSE continuous lite: low memory laptops keep the pinned
+   flavour dive, one continuous scroll zoom like full mode. Only the
+   expensive extras go: bottle float animation and the wash layer.
+   Background scale is reduced in JS for lite. */
+.why-v3.is-lite:not(.is-stacked) .why3-bottle-float { animation: none; }
+.why-v3.is-lite:not(.is-stacked) .why3-wash { display: none; }
+
+/* Pinned layers must not paint their colour field over the incoming
+   flavour: the outgoing layer sits above it while its bottle dives,
+   so an opaque layer background blanks the screen near the end of
+   each dive. The colour field lives on the bg element instead and
+   fades with it. Stacked layers keep their colour field. */
+.why-v3:not(.is-stacked) .why3-layer { background: transparent; }
