@@ -343,10 +343,16 @@ export function PulseShowcase() {
     if (performance.now() - swipeAtRef.current < 400) return;
     if (cart.loading || cart.busy) return;
     const bottleImg = sectionRef.current?.querySelector<HTMLImageElement>(".bottle-image") ?? null;
-    if (await cart.change(flavor.id, 1)) {
-      flyToCart(bottleImg, flavor.accentColor);
-      toast.success(`${flavor.name} added to your cart`);
-    }
+    // Flight starts on the click itself. Cart state settles while the
+    // bottle is in the air, and the toast waits until it has landed,
+    // so nothing competes with the fall for frames.
+    flyToCart(bottleImg, flavor.accentColor);
+    // Cart state and toast land with the bottle, not during the fall.
+    window.setTimeout(() => {
+      void cart.change(flavor.id, 1).then((ok) => {
+        if (ok) toast.success(`${flavor.name} added to your cart`);
+      });
+    }, 800);
   };
 
   const t = (delay: number, duration: number) => ({
@@ -409,7 +415,7 @@ export function PulseShowcase() {
 
         {/* Ingredients drift */}
         <div className="pulse-cinema-ingredient-particles pointer-events-none absolute inset-0 z-[2] flex items-center justify-center" aria-hidden="true">
-          <div className="relative h-[min(55.8vw,44.5vh)] w-[min(55.8vw,44.5vh)] max-w-[700px] sm:h-[min(55.8vw,48.3vh)] sm:w-[min(55.8vw,48.3vh)]">
+          <div className="relative h-[min(63.6vw,50.7vh)] w-[min(63.6vw,50.7vh)] max-w-[798px] sm:h-[min(63.6vw,55.1vh)] sm:w-[min(63.6vw,55.1vh)]">
             <AnimatePresence initial={false} custom={direction}>
               {readyFlavors.has(flavor.id) && (
                 <motion.div

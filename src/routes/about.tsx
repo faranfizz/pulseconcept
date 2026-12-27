@@ -153,6 +153,21 @@ function Spine({
   );
 }
 
+// Existing landing splash layer, reused faint on the empty side of a
+// story beat. No new assets, lazy, decorative only.
+function Ghost({ src, side }: { src: string; side: "left" | "right" }) {
+  return (
+    <img
+      className={`why3-ghost why3-ghost-${side}`}
+      src={src}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
 type WhyMode = "full" | "lite" | "stacked";
 
 function detectMode(): WhyMode {
@@ -237,6 +252,7 @@ function WhyPulse() {
 
     const spines = Array.from(root.querySelectorAll<HTMLElement>(".why3-spine"));
     const wordBlocks = Array.from(root.querySelectorAll<HTMLElement>(".why3-words"));
+    const ghosts = Array.from(root.querySelectorAll<HTMLElement>(".why3-ghost"));
     const pin = root.querySelector<HTMLElement>(".why3-pin");
     const sticky = root.querySelector<HTMLElement>(".why3-sticky");
     const layers = Array.from(root.querySelectorAll<HTMLElement>(".why3-layer"));
@@ -292,6 +308,23 @@ function WhyPulse() {
         explore.style.opacity = String(clamp01(pinTop / (vh * 0.55)));
       }
 
+      // Splash ghosts drift slowly opposite the text. Transform
+      // and opacity only, smaller travel and fainter in lite mode.
+      ghosts.forEach((ghost) => {
+        const host = ghost.parentElement;
+        if (!host) return;
+        const r = host.getBoundingClientRect();
+        const p = clamp01((vh - r.top) / Math.max(1, vh + r.height));
+        const amp = reducedMotion ? 0 : lite ? 26 : 52;
+        const y = (0.5 - p) * amp;
+        const edge = smooth(p / 0.18) * smooth((1 - p) / 0.18);
+        const max = window.innerWidth <= 760 ? 0.1 : lite ? 0.18 : 0.24;
+        ghost.style.opacity = String(max * edge);
+        ghost.style.transform =
+          `translate3d(0, calc(-50% + ${y.toFixed(1)}px), 0) ` +
+          `rotate(var(--ghost-rot, 0deg))`;
+      });
+
       // Story lines reveal word by word as the pulse reaches them.
       wordBlocks.forEach((block) => {
         const words = Array.from(block.querySelectorAll<HTMLElement>(".why3-word"));
@@ -299,10 +332,17 @@ function WhyPulse() {
         const p = lite
           ? clamp01((vh * 0.95 - r.top) / (vh * 0.55))
           : clamp01((vh * 0.88 - r.top) / (vh * 0.62));
+        const fromLine = block.closest(".why3-beat-right")
+          ? -1
+          : block.closest(".why3-beat-left")
+            ? 1
+            : 0;
         words.forEach((w, i) => {
           const t = clamp01(p * (words.length + 2) - i);
-          w.style.opacity = String(0.12 + 0.88 * t);
-          w.style.transform = `translate3d(0, ${((1 - t) * 22).toFixed(1)}px, 0)`;
+          w.style.opacity = String(0.08 + 0.92 * t);
+          w.style.transform =
+            `translate3d(${((1 - t) * 26 * fromLine).toFixed(1)}px, ` +
+            `${((1 - t) * 18).toFixed(1)}px, 0)`;
         });
       });
 
@@ -532,15 +572,17 @@ function WhyPulse() {
         <Spine beatAt={500} />
       </section>
 
-      <section className="why3-story">
+      <section className="why3-story why3-beat-left why3-aura-matcha">
         <Spine beatAt={870} />
+        <Ghost src="/assets/optimized-v3/matcha-splash.webp" side="right" />
         <h2 className="why3-words" aria-label="because we think protein shakes don't need to be boring">
           <Words text="because we think protein shakes don't need to be boring" />
         </h2>
       </section>
 
-      <section className="why3-story">
+      <section className="why3-story why3-beat-right why3-aura-mocha">
         <Spine beatAt={900} />
+        <Ghost src="/assets/optimized-v3/mocha-splash.webp" side="left" />
         <h2
           className="why3-words"
           aria-label="We created PULSE, inspired by our own frustration with boring, chalky protein shakes."
@@ -549,8 +591,9 @@ function WhyPulse() {
         </h2>
       </section>
 
-      <section className="why3-story">
+      <section className="why3-story why3-beat-left why3-aura-raspberry">
         <Spine />
+        <Ghost src="/assets/optimized-v3/raspberry-splash.webp" side="right" />
         <h2
           className="why3-words"
           aria-label="It comes with four exotic flavours to satisfy not only your muscles, but your taste buds and mood."
@@ -638,10 +681,10 @@ function WhyPulse() {
           <Words text="Every bottle packed with" />
         </h2>
         <p className="why3-beat-line why-reveal">
-          <strong>25g</strong> PROTEIN
+          <strong>25<small>g</small></strong> PROTEIN
         </p>
         <p className="why3-beat-line why-reveal">
-          <strong>100mg</strong> CAFFEINE
+          <strong>100<small>mg</small></strong> CAFFEINE
         </p>
         <p className="why3-beat-line why3-beat-last why-reveal">
           and essential nutrients for recovery

@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { CartProvider } from "@/components/CartProvider";
 import { Header } from "@/components/Header";
+import { BottomCart } from "@/components/BottomCart";
 import { CartPanel } from "@/components/CartPanel";
 import { MotionConfig } from "framer-motion";
 import appCss from "../styles.css?url";
@@ -80,19 +81,21 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "PULSE, Protein. Energy. Flavour." },
       { name: "description", content: "Protein, energy and four flavours worth looking forward to." },
       { name: "author", content: "Farhan Shamsudeen" },
-      { property: "og:title", content: "PULSE, Healthy Protein Shakes" },
-      { property: "og:description", content: "Clean protein shakes. 25g protein, 0g sugar." },
+      { property: "og:title", content: "PULSE, Protein. Energy. Flavour." },
+      { property: "og:description", content: "25g protein. 100mg caffeine. Four flavours worth looking forward to." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://pulseconcept.vercel.app" },
+      { property: "og:image", content: "https://pulseconcept.vercel.app/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://pulseconcept.vercel.app/og-image.jpg" },
     ],
     links: [
       {
@@ -134,13 +137,14 @@ function RootComponent() {
       <MotionConfig reducedMotion="user">
         <CartProvider>
           <Header />
+          <BottomCart />
           <Outlet />
           <CartPanel />
         </CartProvider>
       </MotionConfig>
       <Toaster
         theme="dark"
-        position="top-center"
+        position="top-right"
         toastOptions={{
           classNames: {
             toast: "!bg-oled/80 !text-ink !border-hairline backdrop-blur-md !rounded-full !py-3 !px-5 !w-auto",

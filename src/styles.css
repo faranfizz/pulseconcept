@@ -3786,3 +3786,190 @@ body:has(.pulse-about) .pulse-about { padding-top:clamp(120px,16vh,170px); }
    each dive. The colour field lives on the bg element instead and
    fades with it. Stacked layers keep their colour field. */
 .why-v3:not(.is-stacked) .why3-layer { background: transparent; }
+
+
+/* Bottom cart: nav centred at the top, logo left, cart floats in the
+   bottom right as a frosted glass circle the bottle drops into. */
+.pulse-header { justify-content: flex-start; }
+.pulse-nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin-left: 0;
+}
+.pulse-bottom-cart {
+  position: fixed;
+  right: clamp(18px, 3vw, 36px);
+  bottom: calc(clamp(18px, 3.5vh, 30px) + env(safe-area-inset-bottom, 0px));
+  z-index: 65;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fffaf2;
+  background: linear-gradient(145deg, rgb(255 250 242 / 34%), rgb(255 250 242 / 16%));
+  border: 1px solid rgb(255 250 242 / 55%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%), inset 0 -10px 18px rgb(0 0 0 / 14%), 0 16px 34px rgb(0 0 0 / 38%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  opacity: .86;
+  transform-origin: 50% 100%;
+  transition: opacity .25s ease, transform .3s cubic-bezier(.22,1,.36,1), background .25s ease;
+}
+.pulse-bottom-cart .pulse-cart-icon {
+  display: block;
+  width: 30px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 45%));
+}
+.pulse-bottom-cart:hover, .pulse-bottom-cart:focus-visible {
+  opacity: 1;
+  transform: translateY(-3px) scale(1.05);
+}
+.pulse-bottom-cart:active { transform: scale(.95); }
+.pulse-bottom-cart[data-has-items] { opacity: 1; }
+.pulse-bottom-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  min-width: 21px;
+  height: 21px;
+  place-items: center;
+  border-radius: 50%;
+  padding: 0 5px;
+  color: #27130c;
+  background: #fff8ef;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 35%);
+}
+/* Lite tier: no backdrop blur, darker fill keeps the glyph readable. */
+body:has(#flavours.is-lite) .pulse-bottom-cart {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgb(24 19 14 / 52%);
+}
+body:has(#flavours.is-lite) .pulse-bottom-cart .pulse-cart-icon { filter: none; }
+@media (max-width: 767px) {
+  .pulse-bottom-cart { width: 54px; height: 54px; right: 16px; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  .pulse-bottom-cart .pulse-cart-icon { width: 27px; }
+  .pulse-nav { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-bottom-cart { transition: opacity .01s linear; }
+  .pulse-bottom-cart:hover, .pulse-bottom-cart:focus-visible { transform: none; }
+}
+/* During the bottle throw the scene holds still, fall gets the frames. */
+body.pulse-flying #flavours *, body.pulse-flying #flavours *::before, body.pulse-flying #flavours *::after {
+  animation-play-state: paused !important;
+}
+
+/* WHY PULSE text round: story beats alternate sides of the centre
+   pulse line, words light up as the dot passes, living black aura
+   behind the text, line quieter and masked where text sits. Copy,
+   flavour dive and ending untouched. Gradients only, no blur. */
+.why3-hero::before,.why3-story::before,.why3-explore::before,
+.why3-packed::before,.why3-exit::before{
+  content:"";position:absolute;inset:-12% 0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(58% 44% at 50% 52%,rgb(230 206 159/.07),transparent 70%),
+    radial-gradient(120% 90% at 50% 50%,transparent 55%,rgb(0 0 0/.55) 100%);
+  animation:why3-aura-drift 16s ease-in-out infinite alternate}
+.why3-aura-matcha::before{background:
+    radial-gradient(52% 46% at 24% 52%,rgb(120 180 70/.13),transparent 70%),
+    radial-gradient(40% 36% at 82% 30%,rgb(230 206 159/.05),transparent 70%),
+    radial-gradient(120% 90% at 50% 50%,transparent 55%,rgb(0 0 0/.55) 100%)}
+.why3-aura-mocha::before{background:
+    radial-gradient(52% 46% at 76% 52%,rgb(200 130 60/.13),transparent 70%),
+    radial-gradient(40% 36% at 18% 72%,rgb(120 180 70/.04),transparent 70%),
+    radial-gradient(120% 90% at 50% 50%,transparent 55%,rgb(0 0 0/.55) 100%)}
+.why3-aura-raspberry::before{background:
+    radial-gradient(52% 46% at 24% 52%,rgb(220 70 100/.12),transparent 70%),
+    radial-gradient(40% 36% at 84% 26%,rgb(230 206 159/.05),transparent 70%),
+    radial-gradient(120% 90% at 50% 50%,transparent 55%,rgb(0 0 0/.55) 100%)}
+@keyframes why3-aura-drift{from{transform:translate3d(0,-1.5%,0) scale(1)}
+  to{transform:translate3d(0,1.5%,0) scale(1.04)}}
+/* Film grain, one static tile, opacity only. */
+.why3-hero::after,.why3-story::after,.why3-explore::after,
+.why3-packed::after,.why3-exit::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.why-v3.is-lite .why3-hero::before,.why-v3.is-lite .why3-story::before,
+.why-v3.is-lite .why3-explore::before,.why-v3.is-lite .why3-packed::before,
+.why-v3.is-lite .why3-exit::before{animation:none}
+.why-v3.is-lite .why3-hero::after,.why-v3.is-lite .why3-story::after,
+.why-v3.is-lite .why3-explore::after,.why-v3.is-lite .why3-packed::after,
+.why-v3.is-lite .why3-exit::after{opacity:.03}
+@media (prefers-reduced-motion:reduce){
+  .why3-hero::before,.why3-story::before,.why3-explore::before,
+  .why3-packed::before,.why3-exit::before{animation:none}}
+
+/* Alternating beats: text sits off the line, dot travels between. */
+.why-v3 .why3-story{justify-content:center}
+.why-v3 .why3-beat-left{align-items:flex-start;text-align:left}
+.why-v3 .why3-beat-right{align-items:flex-end;text-align:right}
+.why-v3 .why3-story h2{max-width:min(37vw,540px);
+  font-size:clamp(2rem,3.55vw,3.55rem);line-height:1.14}
+.why-v3 .why3-beat-left h2{margin-left:5vw}
+.why-v3 .why3-beat-right h2{margin-right:5vw}
+
+/* Line thinner, dimmer, masked out where text sits. Visible in the
+   gaps, spikes stay after each text block. Dot stays visible. */
+.why3-ecg-base{stroke:rgb(255 250 242/.05);stroke-width:1.5}
+.why3-ecg-fill{stroke:rgb(230 206 159/.3);stroke-width:1.5;
+  filter:drop-shadow(0 0 3px rgb(230 206 159/.2))}
+.why3-story .why3-ecg,.why3-explore .why3-ecg,.why3-packed .why3-ecg{
+  -webkit-mask-image:linear-gradient(180deg,#000 0 30%,transparent 40% 60%,#000 70% 100%);
+  mask-image:linear-gradient(180deg,#000 0 30%,transparent 40% 60%,#000 70% 100%)}
+/* Pin line passes behind the bottle, never slices the label. */
+.why3-pin-spine{z-index:3}
+.why3-ecg-pin .why3-ecg-base{stroke:rgb(255 250 242/.07)}
+.why3-ecg-pin .why3-ecg-fill{stroke-opacity:.34}
+
+/* Mobile: beats collapse to centre, readable, line masked behind. */
+@media (max-width:760px){
+  .why-v3 .why3-beat-left,.why-v3 .why3-beat-right{
+    align-items:center;text-align:center}
+  .why-v3 .why3-story h2{max-width:88vw;margin-left:0;margin-right:0;
+    font-size:clamp(1.9rem,8.6vw,3rem)}
+}
+
+/* Splash ghosts opposite story text: existing landing splashes, edge
+   cropped, dark and quiet so the words win. No bottles here, the
+   dive keeps that reveal. Parallax scrubbed in about.tsx. */
+.why3-ghost{position:absolute;top:50%;z-index:0;width:min(62vw,900px);
+  max-width:none;pointer-events:none;opacity:0;user-select:none;
+  transform:translate3d(0,-50%,0) rotate(var(--ghost-rot,0deg));
+  will-change:transform,opacity}
+.why3-ghost-right{right:-24vw;--ghost-rot:4deg;
+  -webkit-mask-image:radial-gradient(78% 78% at 62% 50%,#000 32%,transparent 76%);
+  mask-image:radial-gradient(78% 78% at 62% 50%,#000 32%,transparent 76%)}
+.why3-ghost-left{left:-24vw;--ghost-rot:-4deg;
+  -webkit-mask-image:radial-gradient(78% 78% at 38% 50%,#000 32%,transparent 76%);
+  mask-image:radial-gradient(78% 78% at 38% 50%,#000 32%,transparent 76%)}
+@media (max-width:760px){
+  .why3-ghost{width:104vw}
+  .why3-ghost-right{right:-58vw}
+  .why3-ghost-left{left:-58vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .why3-ghost{will-change:auto}
+}
+
+/* Vanilla headline: remove cream halo, match other flavours clean shadow.
+   Units: same family and weight as numbers, smaller baseline unit. */
+.why3-flavour-vanilla .why3-head{color:#633a0d;text-shadow:0 1px 2px rgb(90 55 10/.28)}
+.why3-beat-line strong small{font-family:inherit;font-weight:800;font-size:.36em;letter-spacing:-.01em;margin-left:.06em}
+#flavours .pulse-cinema-info-macros strong small{font-family:inherit;font-weight:800}
+.why3-beat-line strong{font-weight:800}
+
+/* Hero pulse line starts below the fixed header, never between the
+   centred nav links. */
+.why3-hero .why3-ecg{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0 88px,#000 150px);
+  mask-image:linear-gradient(180deg,transparent 0 88px,#000 150px)}
