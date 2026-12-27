@@ -299,10 +299,17 @@ function WhyPulse() {
         const p = lite
           ? clamp01((vh * 0.95 - r.top) / (vh * 0.55))
           : clamp01((vh * 0.88 - r.top) / (vh * 0.62));
+        const fromLine = block.closest(".why3-beat-right")
+          ? -1
+          : block.closest(".why3-beat-left")
+            ? 1
+            : 0;
         words.forEach((w, i) => {
           const t = clamp01(p * (words.length + 2) - i);
-          w.style.opacity = String(0.12 + 0.88 * t);
-          w.style.transform = `translate3d(0, ${((1 - t) * 22).toFixed(1)}px, 0)`;
+          w.style.opacity = String(0.08 + 0.92 * t);
+          w.style.transform =
+            `translate3d(${((1 - t) * 26 * fromLine).toFixed(1)}px, ` +
+            `${((1 - t) * 18).toFixed(1)}px, 0)`;
         });
       });
 
@@ -532,14 +539,14 @@ function WhyPulse() {
         <Spine beatAt={500} />
       </section>
 
-      <section className="why3-story">
+      <section className="why3-story why3-beat-left why3-aura-matcha">
         <Spine beatAt={870} />
         <h2 className="why3-words" aria-label="because we think protein shakes don't need to be boring">
           <Words text="because we think protein shakes don't need to be boring" />
         </h2>
       </section>
 
-      <section className="why3-story">
+      <section className="why3-story why3-beat-right why3-aura-mocha">
         <Spine beatAt={900} />
         <h2
           className="why3-words"
@@ -549,7 +556,7 @@ function WhyPulse() {
         </h2>
       </section>
 
-      <section className="why3-story">
+      <section className="why3-story why3-beat-left why3-aura-raspberry">
         <Spine />
         <h2
           className="why3-words"
