@@ -3979,12 +3979,20 @@ body.pulse-flying #flavours *, body.pulse-flying #flavours *::before, body.pulse
   .why3-hero h1{font-size:clamp(2.75rem,12.4vw,4rem);white-space:nowrap}
 }
 
-/* Story beats calmer: splash carries the visual, words sit lighter
-   beside it. Dive headlines keep their loud scale. */
-.why-v3 .why3-words{font-weight:450;letter-spacing:-.02em}
-.why-v3 .why3-story h2{max-width:min(31vw,460px);
-  font-size:clamp(1.65rem,2.9vw,2.9rem);line-height:1.22}
+
+/* Packed section calmer: numbers and lines sit lighter, with more
+   air between each group. Story beats keep their restored scale. */
+.why-v3 .why3-packed h2{font-size:clamp(1.9rem,4.6vw,3.9rem);
+  line-height:1.12;font-weight:500}
+.why-v3 .why3-beat-line{margin-top:38svh;font-weight:700;
+  letter-spacing:.34em;font-size:clamp(.85rem,1.5vw,1.05rem)}
+.why-v3 .why3-beat-line strong{font-size:clamp(3.1rem,8.4vw,7.2rem);
+  font-weight:700;line-height:1;margin-bottom:1.4rem}
+.why-v3 .why3-beat-line strong small{font-weight:700}
+.why-v3 .why3-beat-last{font-size:clamp(1.7rem,3.9vw,3.4rem);
+  line-height:1.18;max-width:760px;font-weight:500;letter-spacing:-.02em}
 @media (max-width:760px){
-  .why-v3 .why3-story h2{max-width:82vw;
-    font-size:clamp(1.6rem,7.2vw,2.5rem);line-height:1.24}
+  .why-v3 .why3-packed h2{font-size:clamp(1.8rem,8vw,2.6rem)}
+  .why-v3 .why3-beat-line strong{font-size:clamp(2.9rem,17vw,4.6rem)}
+  .why-v3 .why3-beat-last{font-size:clamp(1.55rem,7vw,2.2rem)}
 }

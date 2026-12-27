@@ -38,7 +38,7 @@ export const Route = createFileRoute("/about")({
       })),
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400..600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@500&display=swap",
       },
     ],
   }),
@@ -318,7 +318,7 @@ function WhyPulse() {
         const amp = reducedMotion ? 0 : lite ? 26 : 52;
         const y = (0.5 - p) * amp;
         const edge = smooth(p / 0.18) * smooth((1 - p) / 0.18);
-        const max = window.innerWidth <= 760 ? 0.14 : lite ? 0.28 : 0.36;
+        const max = window.innerWidth <= 760 ? 0.2 : lite ? 0.42 : 0.5;
         ghost.style.opacity = String(max * edge);
         ghost.style.transform =
           `translate3d(0, calc(-50% + ${y.toFixed(1)}px), 0) ` +
