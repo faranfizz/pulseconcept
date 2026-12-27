@@ -415,7 +415,7 @@ export function PulseShowcase() {
 
         {/* Ingredients drift */}
         <div className="pulse-cinema-ingredient-particles pointer-events-none absolute inset-0 z-[2] flex items-center justify-center" aria-hidden="true">
-          <div className="relative h-[min(55.8vw,44.5vh)] w-[min(55.8vw,44.5vh)] max-w-[700px] sm:h-[min(55.8vw,48.3vh)] sm:w-[min(55.8vw,48.3vh)]">
+          <div className="relative h-[min(63.6vw,50.7vh)] w-[min(63.6vw,50.7vh)] max-w-[798px] sm:h-[min(63.6vw,55.1vh)] sm:w-[min(63.6vw,55.1vh)]">
             <AnimatePresence initial={false} custom={direction}>
               {readyFlavors.has(flavor.id) && (
                 <motion.div
