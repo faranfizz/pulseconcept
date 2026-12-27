@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { useCart } from "@/components/CartProvider";
 import { PulseLogo } from "@/components/PulseLogo";
 
 export function CartGlyph({ className = "", variant = "solid" }: { className?: string; variant?: "solid" | "glass" }) {
@@ -36,26 +35,12 @@ export function CartGlyph({ className = "", variant = "solid" }: { className?: s
 }
 
 export function Header() {
-  const cart = useCart();
   return (
     <header className="pulse-header">
       <Link to="/" aria-label="PULSE home" className="pulse-wordmark"><PulseLogo className="pulse-wordmark-logo" /></Link>
       <nav aria-label="Main navigation" className="pulse-nav">
         <Link to="/about" className="pulse-nav-link">Why PULSE</Link>
         <Link to="/" hash="flavours" className="pulse-nav-link">Shop</Link>
-        <button
-          type="button"
-          aria-label={`Open shopping cart, ${cart.count} items`}
-          aria-haspopup="dialog"
-          aria-expanded={cart.isOpen}
-          aria-controls="pulse-cart-panel"
-          className="pulse-bag"
-          data-cart-target
-          onClick={cart.open}
-        >
-          <CartGlyph className="pulse-cart-icon" />
-          {cart.count > 0 && <span className="pulse-cart-count">{cart.count}</span>}
-        </button>
       </nav>
     </header>
   );

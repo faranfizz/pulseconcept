@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { CartProvider } from "@/components/CartProvider";
 import { Header } from "@/components/Header";
+import { BottomCart } from "@/components/BottomCart";
 import { CartPanel } from "@/components/CartPanel";
 import { MotionConfig } from "framer-motion";
 import appCss from "../styles.css?url";
@@ -134,13 +135,14 @@ function RootComponent() {
       <MotionConfig reducedMotion="user">
         <CartProvider>
           <Header />
+          <BottomCart />
           <Outlet />
           <CartPanel />
         </CartProvider>
       </MotionConfig>
       <Toaster
         theme="dark"
-        position="top-center"
+        position="top-right"
         toastOptions={{
           classNames: {
             toast: "!bg-oled/80 !text-ink !border-hairline backdrop-blur-md !rounded-full !py-3 !px-5 !w-auto",
