@@ -3854,6 +3854,7 @@ body:has(#flavours.is-lite) .pulse-bottom-cart {
   backdrop-filter: none;
   background: rgb(24 19 14 / 52%);
 }
+body:has(#flavours.is-lite) .pulse-bottom-cart .pulse-cart-icon { filter: none; }
 @media (max-width: 767px) {
   .pulse-bottom-cart { width: 54px; height: 54px; right: 16px; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
   .pulse-bottom-cart .pulse-cart-icon { width: 27px; }
@@ -3862,4 +3863,8 @@ body:has(#flavours.is-lite) .pulse-bottom-cart {
 @media (prefers-reduced-motion: reduce) {
   .pulse-bottom-cart { transition: opacity .01s linear; }
   .pulse-bottom-cart:hover, .pulse-bottom-cart:focus-visible { transform: none; }
+}
+/* During the bottle throw the scene holds still, fall gets the frames. */
+body.pulse-flying #flavours *, body.pulse-flying #flavours *::before, body.pulse-flying #flavours *::after {
+  animation-play-state: paused !important;
 }
