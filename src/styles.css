@@ -3978,3 +3978,13 @@ body.pulse-flying #flavours *, body.pulse-flying #flavours *::before, body.pulse
 @media (max-width:760px){
   .why3-hero h1{font-size:clamp(2.75rem,12.4vw,4rem);white-space:nowrap}
 }
+
+/* Story beats calmer: splash carries the visual, words sit lighter
+   beside it. Dive headlines keep their loud scale. */
+.why-v3 .why3-words{font-weight:450;letter-spacing:-.02em}
+.why-v3 .why3-story h2{max-width:min(31vw,460px);
+  font-size:clamp(1.65rem,2.9vw,2.9rem);line-height:1.22}
+@media (max-width:760px){
+  .why-v3 .why3-story h2{max-width:82vw;
+    font-size:clamp(1.6rem,7.2vw,2.5rem);line-height:1.24}
+}
