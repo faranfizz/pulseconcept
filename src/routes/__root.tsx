@@ -122,6 +122,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script dangerouslySetInnerHTML={{__html:`window.addEventListener('message',function(e){if(!e.data||e.data.type!=='portfolio-scroll')return;var p=Math.max(0,Math.min(1,e.data.progress||0));window.scrollTo(0,p*window.innerHeight*2)})`}} />
         <Scripts />
       </body>
     </html>
